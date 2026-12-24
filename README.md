@@ -33,7 +33,7 @@ A PASS in this repository is an Idemcore test or replay result. It is not a thir
 | Level | Status | What it covers |
 |---|---|---|
 | (a) Internal reproducible test PASS | PASS, with R8 PENDING | The fixed regression gate on the rolling gateway harness: 15/16 PASS, 0 FAIL, 1 PENDING (R8). R9 (signing-key revocation) passes 9/9 cases and R10 (gateway split-view equivocation) passes 6/6 cases. R8, the remote retention-lock delete probe, is intentionally PENDING because the gateway holds no remote credential. The same harness runs an hourly CPU Red/Blue check with an 8-class seeded fuzzer. |
-| (b) Cross-hardware independent replay PASS | PASS for the archived proofs; same-model tier pending | NVIDIA <-> AMD: the archived cross-hardware proofs of 2026-12-24 (see "B5 Evidence Tiers" and "Symmetric Cross-Hardware Verification" below). The same-model `B5 Tier (d)` run (`NousResearch/Meta-Llama-3.1-8B-Instruct`, AWS NVIDIA L40S <-> AMD MI300X) is reserved and pending (`PENDING_SAME_MODEL_XHW`); it is not marked PASS and has no published hashes. |
+| (b) Cross-hardware independent replay PASS | PASS | NVIDIA <-> AMD: the archived cross-hardware proofs of 2026-12-24 (see "B5 Evidence Tiers" and "Symmetric Cross-Hardware Verification" below), plus B5 Tier (d), the same-model `NousResearch/Meta-Llama-3.1-8B-Instruct` run on AWS NVIDIA L40S <-> AMD MI300X, PASS · BIT-EXACT (128/128 tokens on both `raw` and `chat_template`). |
 | (c) External third-party audit | Open / not yet certified | Self-verifiable today via Level-C bundle; independent third-party audit open / not yet certified. |
 
 ## Transparency: Receipt Size and Overhead Boundary
@@ -43,7 +43,47 @@ A PASS in this repository is an Idemcore test or replay result. It is not a thir
 
 ## Rolling Gateway Checks vs Archived Cross-Hardware Proofs
 
-This public repository and the downloadable Level-C bundle contain the archived evidence of 2026-12-24: the B5 live AWS A10G replay and the symmetric cross-hardware verification (AWS NVIDIA A10G <-> AMD MI300X), which anyone can check offline with `./verify.sh`. The rolling checks (hourly CPU Red/Blue + 8-class seeded fuzzer, the 16-scenario Layer 1 gate including R9 key revocation and R10 split-view equivocation, and the daily GPU replay) run on a gateway harness that is not part of this public repository yet. Those rolling runs are `local` demo checks on the gateway: they use the `local` anchor harness, not remote WORM storage, and they are strictly separate from the archived cross-hardware proofs of 2026-12-24. The same-model `B5 Tier (d)` slot stays pending.
+This public repository and the downloadable Level-C bundle contain the archived evidence of 2026-12-24: the B5 live AWS A10G replay and the symmetric cross-hardware verification (AWS NVIDIA A10G <-> AMD MI300X), which anyone can check offline with `./verify.sh`. The rolling checks (hourly CPU Red/Blue + 8-class seeded fuzzer, the 16-scenario Layer 1 gate including R9 key revocation and R10 split-view equivocation, and the daily GPU replay) run on a gateway harness that is not part of this public repository yet. Those rolling runs are `local` demo checks on the gateway: they use the `local` anchor harness, not remote WORM storage, and they are strictly separate from the archived cross-hardware proofs of 2026-12-24. The same-model `B5 Tier (d)` evidence is included under `evidence/b5-tier-d/` and in the Level-C bundle.
+
+## B5 Tier (d): same-model cross-vendor — PASS · BIT-EXACT
+
+The same model, `NousResearch/Meta-Llama-3.1-8B-Instruct`, ran on AWS NVIDIA L40S and on AMD MI300X with `temperature=0.0`, `top_p=1.0`, `max_tokens=128`, `seed=42`. Repeat runs were identical 2/2 on both chips. 128/128 output tokens match on both chips in both modes.
+
+| Mode | Tokens | Response bytes | input_token_ids_sha256 | output_token_ids_sha256 | response_utf8_sha256 | comparison_response_digest |
+|---|---|---|---|---|---|---|
+| `raw` | 24 → 128 | 592 | `b0e891a7ec512d78744f56d808469a77fe194c86fbe774fa924fbd72438e0dcc` | `b38080c21b4a4be92b16b438d2df5b152ebc96165fcff274fd2be24fbff7b4ca` | `3c12a12c20d1e36e035b6bd548ea78a6de9c97c61ff213c4ca1b0e90b7a85cb7` | `9cb58f2b917a3abc12e1abdb91d3a469b7f43625aee3819a6ef3fdf9ebcda89b` |
+| `chat_template` | 33 → 128 | 616 | `ea65c848c89be1733e93bd3915027ae8093451d0d5c377d1dee3e058491b7d43` | `3a6a20a10c959f6d9800d980a3d8df5c36802b1631cf4eaec1803c51ca78a005` | `dd24f7034524ceefa89ae23b8c1ed7a721994bfb26a5f5939782a3a8f35c171b` | `959002ba9537c7269b800440ca0d45ca0c5984ecdffe32577d95ce8b9c181b41` |
+
+Token-id SHA-256 values are computed over the compact JSON array. `response_utf8_sha256` is computed over the UTF-8 bytes of the output text.
+
+`comparison_response_digest` is the SHA-256 of the canonical JSON (sorted keys, compact separators, UTF-8) of `{model, mode, input_token_ids_sha256, output_token_ids_sha256, response_utf8_sha256, response_utf8_bytes}`. It is computed the same way for both chips, so equal outputs give equal comparison digests. Recompute it with `python3 evidence/b5-tier-d/comparison/verify_comparison.py`.
+
+The `response_digest` inside each signed receipt is the SHA-256 of the canonical JSON of the response body that the capture harness passed to that gateway, and the signed `request_digest` is the SHA-256 of the canonical JSON of the request payload that harness sent. Those harness bodies differed between the L40S and MI300X captures, so the signed `request_digest` and `response_digest` values differ between the two sides even though the model, input token ids, output token ids and output text are identical. The signed receipts are published byte-identical to the archive. No signed field was changed. Use `comparison_response_digest` for the cross-vendor equality check, and verify each receipt signature inside its own bundle.
+
+Signed Level-C bundles:
+- `evidence/b5-tier-d/b5d-same-model-l40s-raw/` — raw mode, AWS NVIDIA L40S, session `fr-same-model-l40s-20261224T224803Z`
+- `evidence/b5-tier-d/b5d-same-model-mi300x-raw/` — raw mode, AMD MI300X, session `fr-same-model-mi300x-raw-20261224T224621Z`
+- `evidence/b5-tier-d/b5d-same-model-mi300x-chat-template/` — chat_template mode, AMD MI300X, session `fr-same-model-mi300x-chat_template-20261224T224621Z`
+
+The L40S chat_template run (2 identical repeats) is recorded in the archived capture outputs; the signed L40S Level-C bundle covers the raw mode. These same-model bundles use the local anchor harness (`local-harness-not-remote-worm`), not remote retention-locked storage. Anchor metadata files and the unsigned `cross_target_replay.json` capture summaries are not included; each bundle `MANIFEST.sha256` covers the remaining files. Signed receipts, signed anchor roots, audit chains, local traces and public keys are byte-identical to the archive.
+
+## Pre-bounty hardening
+
+The verifier in `src/idemcore_flight_recorder/` applies these checks:
+- Strict Ed25519 verification implemented in this repository, with no fallback: small-order public keys and signature points, non-canonical encodings and out-of-range `S` are rejected. Strict acceptance vectors: `tests/vectors/ed25519-strict-vectors.json` (10 vectors) and `tests/vectors/idemcore-verifier-ed25519-strict-vectors.json` (18 vectors), with attribution in `tests/vectors/SOURCE.md`.
+- Strict JSON: maximum nesting depth 32 (`E_JSON_DEPTH`), RFC 8785 UTF-16 key ordering for canonical bytes, lone surrogates rejected (`E_LONE_SURROGATE`), invalid UTF-8 rejected (`E_INVALID_UTF8`).
+- Strict base64url decoding: padding and non-canonical encodings are rejected (`E_B64URL_PADDING`, `E_B64URL_NON_CANONICAL`).
+- Duplicate `receipt_id` values inside a bundle are rejected (`E_DUPLICATE_RECEIPT_ID`).
+
+## Level-C download
+
+Combined Level-C bundle: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz
+
+- Size: 45812 bytes
+- SHA-256: `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`
+- Checksum file: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz.SHA256SUMS
+
+The bundle contains the patched offline verifier, the five archived Level-C bundles, the three B5 Tier (d) signed bundles, and the same-model comparison. Extract it and run `./verify.sh`.
 
 ## B5 Evidence Tiers
 Three separate evidence tiers, each with its own status:

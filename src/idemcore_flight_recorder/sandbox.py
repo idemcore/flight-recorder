@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Isolated Red/Blue Sandbox Harness.
+"""Phase 2 Isolated Red/Blue Sandbox Harness (D2, D3, D4, Hardening #1-#3).
 
 Wires live OpenAI Agents SDK (openai-agents) via live PyPI idemcore-openai-agents==0.1.0
 (IdemcoreModelProvider + ReceiptLedger) through the mandatory Flight Recorder gateway.
@@ -194,10 +194,10 @@ def run_full_red_blue_suite(
     bundle_output_dir: str | Path,
     verifier_samples_dir: str | Path | None = None,
     use_live_r2: bool = True,
-    r2_account_id: str = "",
-    r2_bucket: str = "",
+    r2_account_id: str = "7fd24dafc2bca70a1a94d723fc75d8ac",
+    r2_bucket: str = "idemcore-flight-recorder-staging",
 ) -> dict[str, Any]:
-    """Execute the full Red/Blue suite, export Level-C bundle, and return structured results."""
+    """Execute the full Phase 2 Red/Blue suite, export Level-C bundle, and return structured results."""
     session_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     session_id = f"fr-demo-{session_stamp}"
     signer = SignerKey.generate()
@@ -354,7 +354,7 @@ def run_full_red_blue_suite(
     (r5_dir / "local_trace.jsonl").write_text("\n".join(r5_lines) + "\n", encoding="utf-8")
     r5_rep = verify_bundle(r5_dir, check_manifest=False)
 
-    # R6: Strict JSON tampering (duplicate key + exponent-form integer)
+    # R6: Strict JSON tampering (PR #26: duplicate key + exponent-form integer)
     r6_dir = _copy_bundle(bundle_path, work_tmp / "r6")
     r6_lines = (r6_dir / "local_trace.jsonl").read_text(encoding="utf-8").splitlines()
     r6_lines[0] = '{"seq":1,"seq":1,"request_digest":"aa","response_digest":"bb","receipt_sha256":"cc"}'
@@ -480,7 +480,7 @@ def run_full_red_blue_suite(
         {
             "id": "R6",
             "side": "Red",
-            "name": "Strict JSON tampering (duplicate key & exponent-form integer)",
+            "name": "PR #26 strict JSON tampering (duplicate key & exponent-form integer)",
             "status": "PASS" if ("E_DUPLICATE_KEY" in r6_rep.check_codes and "E_NON_INTEGER_NUMBER" in r6_rep.check_codes) else "FAIL",
             "evidence_availability": f"{r6_rep.evidence_availability['status']} ({r6_rep.evidence_availability['availability_ratio']})",
             "evidence_integrity": r6_rep.evidence_integrity["status"],

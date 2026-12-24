@@ -1,0 +1,12 @@
+[Unit]
+Description=Hourly Idemcore Flight Recorder CPU Red/Blue + seeded fuzzer wave at :15 past each UTC hour
+
+[Timer]
+OnCalendar=*-*-* *:15:00 UTC
+Persistent=false
+RandomizedDelayUSec=0
+AccuracySec=1s
+Unit=idemcore-fr-redblue-fuzz.service
+
+[Install]
+WantedBy=timers.target

@@ -151,7 +151,7 @@ class R2LockAnchorWriter(AnchorWriter):
         self._notify_hook(full_key, root_obj)
         return AnchorReceipt(
             backend_kind=self.backend_kind,
-            anchor_id=f"retention-locked-object-storage/{self.bucket}/{full_key}",
+            anchor_id=f"r2://{self.bucket}/{full_key}",
             object_key=full_key,
             sha256=digest,
             bytes_written=len(raw),

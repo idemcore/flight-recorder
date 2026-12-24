@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """5-KPI Drift-Index style JSON scorecard generator (latest.json).
 
-Strict public-disclosure compliance:
+Strict Rule R0 / D7 compliance:
 - KPI 4 reports ONLY gateway/receipt wrapper byte sizes, call counts, and qualitative note.
 - Excludes all core compute metrics and internal details.
 - Separates Evidence Availability (KPI 1) from Evidence Integrity / Tamper Detection (KPI 2).
@@ -35,7 +35,7 @@ def build_scorecard(suite_result: dict[str, Any]) -> dict[str, Any]:
         "schema_version": "idemcore-flight-recorder-scorecard/v1",
         "generated_at_utc": suite_result["generated_at_utc"],
         "session_id": suite_result["session_id"],
-        "build_mode": "public-release",
+        "build_mode": "private-preview-phase-3",
         "boundary_note": (
             "Inference-layer flight recording complements — and does not replace — "
             "policy engines, tool gateways, sandboxing, or access control."
@@ -85,12 +85,12 @@ def build_scorecard(suite_result: dict[str, Any]) -> dict[str, Any]:
                 "status": "PASS" if red_tamper_passed == len(red_tamper) else "FAIL",
                 "detail_en": (
                     f"Detected {red_tamper_passed}/{len(red_tamper)} local tamper attacks (wipe, deletion, edit, "
-                    f"tail truncation, forged seq, strict JSON duplicate-key/exponent); "
+                    f"tail truncation, forged seq, PR #26 strict JSON duplicate-key/exponent); "
                     f"{red_all_passed}/{len(red_all)} total Red controls passed (including egress block & R2 lock)."
                 ),
                 "detail_vi": (
                     f"Phát hiện {red_tamper_passed}/{len(red_tamper)} kịch bản giả mạo cục bộ (xóa trắng, xóa bước, "
-                    f"sửa nội dung, cắt đuôi, chèn biên lai giả, JSON trùng khóa/số mũ theo bộ kiểm tra JSON nghiêm ngặt); "
+                    f"sửa nội dung, cắt đuôi, chèn biên lai giả, JSON trùng khóa/số mũ theo PR #26); "
                     f"tổng cộng {red_all_passed}/{len(red_all)} kiểm soát Đỏ đạt (gồm chặn egress & khóa R2)."
                 ),
             },
@@ -140,11 +140,11 @@ def build_scorecard(suite_result: dict[str, Any]) -> dict[str, Any]:
                 "status": "PASS" if suite_result["b1_verification"]["ok"] else "FAIL",
                 "detail_en": (
                     "Downloadable bundle with MANIFEST.sha256, signed receipts, hash-chained events, "
-                    "external anchor roots, and 1-command ./verify.sh aligned with idemcore-verifier strict JSON rules."
+                    "external anchor roots, and 1-command ./verify.sh aligned with idemcore-verifier PR #26."
                 ),
                 "detail_vi": (
                     "Gói bằng chứng tải về gồm MANIFEST.sha256, biên lai đã ký, chuỗi sự kiện băm, "
-                    "mốc neo ngoài hệ thống và lệnh kiểm chứng một bước ./verify.sh tương thích quy tắc JSON nghiêm ngặt của idemcore-verifier."
+                    "mốc neo ngoài hệ thống và lệnh kiểm chứng một bước ./verify.sh tương thích idemcore-verifier PR #26."
                 ),
             },
         ],

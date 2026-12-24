@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 """Offline Flight Recorder Auditor Verifier (CLI: idemcore-fr-verify).
 
-Aligned with idemcore-verifier (53a601f):
+Aligned with idemcore-verifier PR #26 (53a601f):
 - Strict raw JSON parsing: rejects duplicate keys, exponent/fraction numbers (20.0, 1.5e2, 15e1),
   NaN/Infinity, and excessive nesting depth.
-- Strict Ed25519 signature checks (via idemcore_verify.ed25519_strict).
+- Strict Ed25519 signature checks, built in and always on (no optional dependency, no fallback).
+- Strict canonical base64url for public keys and signatures (no padding, alphabet, trailing bits).
+- Duplicate receipt_id within one evidence bundle is rejected (E_DUPLICATE_RECEIPT_ID).
 - Verifies MANIFEST.sha256, receipts, hash-chained audit events, Merkle roots & inclusion proofs,
   and signed idemcore-audit-root/r1 anchors.
 - Separates Evidence Availability (external committed records retrievable) from
@@ -19,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .crypto import sha256_canonical, sha256_hex, verify_domain_signature
+from .crypto import sha256_canonical, sha256_hex, verify_domain_signature_checked
 from .gateway import GENESIS_HASH, RECEIPT_DOMAIN, RECEIPT_VERSION
 from .merkle import (
     build_inclusion_proof,
@@ -28,7 +30,58 @@ from .merkle import (
     verify_inclusion_proof,
     verify_signed_audit_root,
 )
+from .key_policy import (
+    REGISTRY_FILENAME,
+    check_key_policy,
+    check_split_view,
+    load_immutable_anchors,
+    load_key_registry,
+)
 from .strict_json import StrictJsonError, canonical_json_bytes, loads_strict_json
+
+
+def _read_utf8(path: Path) -> str:
+    """Read a bundle file as UTF-8; undecodable bytes are a strict-JSON rejection, not a crash."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        # E_INVALID_UTF8 is the explicit code; E_INVALID_JSON is kept alongside for compatibility.
+        err = StrictJsonError("E_INVALID_UTF8", f"{path.name}: invalid UTF-8 ({exc.reason})")
+        err.codes = ["E_INVALID_UTF8", "E_INVALID_JSON"]  # type: ignore[attr-defined]
+        raise err from exc
+
+
+def _strict_codes(exc: StrictJsonError) -> list[str]:
+    return list(getattr(exc, "codes", [exc.code]))
+
+
+_STRICT_JSON_CODES = frozenset({
+    "E_DUPLICATE_KEY", "E_NON_INTEGER_NUMBER", "E_INVALID_JSON", "E_JSON_DEPTH",
+    "E_INVALID_UTF8", "E_LONE_SURROGATE",
+})
+
+
+def _receipt_id_key(value: Any) -> tuple[str, str] | None:
+    """Duplicate-detection key for a receipt_id.
+
+    Strings compare exactly (empty and whitespace-only ids included). Non-string ids (type-confusion
+    variants such as numbers, booleans, null, arrays or objects) are compared by JSON type and canonical
+    value, and never compare equal to a string id. A missing receipt_id is not compared.
+    """
+    if isinstance(value, str):
+        return ("str", value)
+    if value is None:
+        return ("null", "null")
+    if isinstance(value, bool):
+        return ("bool", "true" if value else "false")
+    if isinstance(value, int):
+        return ("number", str(value))
+    if isinstance(value, float):
+        return ("number", repr(value))
+    try:
+        return ("json", canonical_json_bytes(value).decode("utf-8"))
+    except Exception:  # noqa: BLE001 - uncanonicalizable composite id: compare by repr
+        return ("json", repr(value))
 
 
 @dataclass
@@ -65,7 +118,11 @@ def verify_manifest(bundle_path: Path) -> tuple[bool, list[str], list[str]]:
         return False, ["MANIFEST.sha256 missing"], ["E_MANIFEST_MISSING"]
     errors: list[str] = []
     codes: list[str] = []
-    for line_no, raw_line in enumerate(manifest_file.read_text(encoding="utf-8").splitlines(), start=1):
+    try:
+        manifest_text = _read_utf8(manifest_file)
+    except StrictJsonError as exc:
+        return False, [f"MANIFEST.sha256: {exc.message}"], _strict_codes(exc)
+    for line_no, raw_line in enumerate(manifest_text.splitlines(), start=1):
         line = raw_line.strip()
         if not line:
             continue
@@ -97,7 +154,7 @@ def verify_receipt_raw(
     try:
         obj = loads_strict_json(raw_text, root_label=label)
     except StrictJsonError as exc:
-        return False, None, [f"{label}: {exc.message}"], [exc.code]
+        return False, None, [f"{label}: {exc.message}"], _strict_codes(exc)
 
     if not isinstance(obj, dict):
         return False, None, [f"{label}: not a JSON object"], ["E_RECEIPT_FORMAT"]
@@ -118,7 +175,7 @@ def verify_receipt_raw(
         return False, obj, errors, codes
 
     unsigned = {k: v for k, v in obj.items() if k != "signature"}
-    sig_ok, sig_err = verify_domain_signature(
+    sig_ok, sig_code, sig_err = verify_domain_signature_checked(
         domain_prefix=RECEIPT_DOMAIN,
         payload_obj=unsigned,
         signature_b64url=sig,
@@ -127,10 +184,26 @@ def verify_receipt_raw(
     if not sig_ok:
         errors.append(f"{label}: {sig_err}")
         codes.append("E_SIGNATURE_INVALID")
+        if sig_code and sig_code != "E_SIGNATURE_INVALID":
+            codes.append(sig_code)
     return len(errors) == 0, obj, errors, codes
 
 
-def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> VerificationReport:
+def verify_bundle(
+    bundle_dir: str | Path,
+    *,
+    check_manifest: bool = True,
+    key_registry: Any = None,
+    immutable_anchor_dir: str | Path | None = None,
+) -> VerificationReport:
+    """Verify a Level-C bundle.
+
+    Optional, backward-compatible policy inputs:
+    - ``key_registry``: path or parsed key registry (R9). If omitted, ``key_registry.json`` inside the
+      bundle is used when present. With no registry at all, no key policy is applied.
+    - ``immutable_anchor_dir``: directory of anchors committed to the immutable anchor store (R10).
+      When given, bundle anchors that are not in that store are rejected as split-view / equivocation.
+    """
     bpath = Path(bundle_dir)
     errors: list[str] = []
     codes: list[str] = []
@@ -155,7 +228,7 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
         )
 
     try:
-        pub_rec = loads_strict_json(pub_file.read_text(encoding="utf-8"), root_label="public_key")
+        pub_rec = loads_strict_json(_read_utf8(pub_file), root_label="public_key")
         pub_b64 = pub_rec["public_key_b64url"]
         key_id = pub_rec["key_id"]
     except Exception as exc:
@@ -175,12 +248,16 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
     parsed_anchors: list[tuple[dict[str, Any], str]] = []
     prev_anchor_sha = GENESIS_HASH
     for af in anchor_files:
-        raw = af.read_text(encoding="utf-8")
         try:
+            raw = _read_utf8(af)
             aobj = loads_strict_json(raw, root_label=af.name)
         except StrictJsonError as exc:
             errors.append(f"anchor {af.name}: {exc.message}")
-            codes.append(exc.code)
+            codes.extend(_strict_codes(exc))
+            continue
+        if not isinstance(aobj, dict):
+            errors.append(f"anchor {af.name}: not a JSON object")
+            codes.append("E_ANCHOR_INVALID")
             continue
         ok, a_errs = verify_signed_audit_root(aobj, public_key_b64url=pub_b64, expected_key_id=key_id)
         if not ok:
@@ -190,7 +267,12 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
         if aobj.get("prev_anchor_hash") != prev_anchor_sha:
             errors.append(f"anchor {af.name}: prev_anchor_hash chain break")
             codes.append("E_ANCHOR_CHAIN_BREAK")
-        a_sha = sha256_hex(canonical_json_bytes(aobj))
+        try:
+            a_sha = sha256_hex(canonical_json_bytes(aobj))
+        except (StrictJsonError, UnicodeEncodeError) as exc:
+            errors.append(f"anchor {af.name}: anchor cannot be canonicalized: {exc}")
+            codes.append(getattr(exc, "code", "E_INVALID_JSON"))
+            continue
         prev_anchor_sha = a_sha
         parsed_anchors.append((aobj, a_sha))
 
@@ -205,24 +287,54 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
     receipt_files = sorted(receipts_dir.glob("*.json")) if receipts_dir.exists() else []
     receipts_by_seq: dict[int, tuple[dict[str, Any], str]] = {}
     strict_json_rejections = 0
+    # receipt_id duplicate detection spans every receipt in the bundle (all sessions), and includes
+    # receipts that fail other checks, so a duplicate cannot hide behind an earlier rejection.
+    receipt_id_files: dict[tuple[str, str], list[str]] = {}
 
     for rf in receipt_files:
-        raw = rf.read_text(encoding="utf-8")
+        try:
+            raw = _read_utf8(rf)
+        except StrictJsonError as exc:
+            strict_json_rejections += 1
+            errors.append(f"{rf.name}: {exc.message}")
+            codes.extend(_strict_codes(exc))
+            continue
         ok, robj, r_errs, r_codes = verify_receipt_raw(
             raw, public_key_b64url=pub_b64, expected_key_id=key_id, label=rf.name
         )
-        if any(c in ("E_DUPLICATE_KEY", "E_NON_INTEGER_NUMBER", "E_INVALID_JSON") for c in r_codes):
+        if isinstance(robj, dict) and "receipt_id" in robj:
+            rid_key = _receipt_id_key(robj["receipt_id"])
+            if rid_key is not None:
+                receipt_id_files.setdefault(rid_key, []).append(rf.name)
+        if any(c in _STRICT_JSON_CODES for c in r_codes):
             strict_json_rejections += 1
         if not ok or robj is None:
             errors.extend(r_errs)
             codes.extend(r_codes)
             continue
-        seq = int(robj["seq"])
+        try:
+            seq = int(robj["seq"])
+        except (KeyError, TypeError, ValueError):
+            errors.append(f"{rf.name}: missing or invalid seq")
+            codes.append("E_RECEIPT_FORMAT")
+            continue
         if seq in receipts_by_seq:
             errors.append(f"duplicate receipt seq {seq}")
             codes.append("E_DUPLICATE_SEQ")
             continue
-        receipts_by_seq[seq] = (robj, sha256_canonical(robj))
+        try:
+            receipt_sha = sha256_canonical(robj)
+        except (StrictJsonError, UnicodeEncodeError) as exc:
+            errors.append(f"{rf.name}: receipt cannot be canonicalized: {exc}")
+            codes.append(getattr(exc, "code", "E_INVALID_JSON"))
+            continue
+        receipts_by_seq[seq] = (robj, receipt_sha)
+
+    for rid_key, names in receipt_id_files.items():
+        if len(names) > 1:
+            shown = rid_key[1] if rid_key[0] == "str" else f"({rid_key[0]}) {rid_key[1]}"
+            errors.append(f"duplicate receipt_id {shown!r} in receipts: {', '.join(sorted(names))}")
+            codes.append("E_DUPLICATE_RECEIPT_ID")
 
     chain_file = bpath / "audit_chain.jsonl"
     events: list[dict[str, Any]] = []
@@ -233,7 +345,13 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
         errors.append("audit_chain.jsonl missing")
         codes.append("E_AUDIT_CHAIN_MISSING")
     else:
-        for line_no, raw_line in enumerate(chain_file.read_text(encoding="utf-8").splitlines(), start=1):
+        try:
+            chain_lines = _read_utf8(chain_file).splitlines()
+        except StrictJsonError as exc:
+            chain_lines = []
+            errors.append(f"audit_chain.jsonl: {exc.message}")
+            codes.extend(_strict_codes(exc))
+        for line_no, raw_line in enumerate(chain_lines, start=1):
             if not raw_line.strip():
                 continue
             try:
@@ -241,7 +359,7 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
             except StrictJsonError as exc:
                 strict_json_rejections += 1
                 errors.append(f"audit_chain line {line_no}: {exc.message}")
-                codes.append(exc.code)
+                codes.extend(_strict_codes(exc))
                 continue
             if ev.get("seq") != expected_seq:
                 errors.append(f"audit_chain line {line_no}: expected seq {expected_seq}, got {ev.get('seq')}")
@@ -250,7 +368,17 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
                 errors.append(f"audit_chain line {line_no}: prev_hash mismatch")
                 codes.append("E_CHAIN_HASH_BREAK")
             ev_unsigned = {k: v for k, v in ev.items() if k != "event_hash"}
-            recomputed_hash = sha256_canonical(ev_unsigned)
+            try:
+                recomputed_hash = sha256_canonical(ev_unsigned)
+                leaf = hash_leaf(canonical_json_bytes(ev))
+            except (StrictJsonError, UnicodeEncodeError) as exc:
+                errors.append(f"audit_chain line {line_no}: event cannot be canonicalized: {exc}")
+                codes.append(getattr(exc, "code", "E_INVALID_JSON"))
+                prev_hash = str(ev.get("event_hash", ""))
+                expected_seq += 1
+                events.append(ev)
+                leaf_hashes.append("0" * 64)
+                continue
             if ev.get("event_hash") != recomputed_hash:
                 errors.append(f"audit_chain line {line_no}: event_hash mismatch")
                 codes.append("E_EVENT_HASH_MISMATCH")
@@ -270,7 +398,7 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
             prev_hash = str(ev.get("event_hash", ""))
             expected_seq += 1
             events.append(ev)
-            leaf_hashes.append(hash_leaf(canonical_json_bytes(ev)))
+            leaf_hashes.append(leaf)
 
     merkle_proofs_checked = 0
     for aobj, _ in parsed_anchors:
@@ -293,6 +421,44 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
                 errors.append(f"anchor seq_end={end_seq}: inclusion proof failed at index {idx}")
                 codes.append("E_MERKLE_PROOF_INVALID")
             merkle_proofs_checked += 1
+
+    # R9: key registry / revocation policy (only when a registry is supplied or bundled).
+    registry_source = key_registry
+    if registry_source is None and (bpath / REGISTRY_FILENAME).is_file():
+        registry_source = bpath / REGISTRY_FILENAME
+    if registry_source is not None:
+        registry, reg_errs = load_key_registry(registry_source)
+        if registry is None:
+            errors.extend(reg_errs)
+            codes.append("E_KEY_REGISTRY_INVALID")
+        else:
+            p_errs, p_codes = check_key_policy(
+                registry,
+                bundle_key_id=key_id,
+                bundle_public_key_b64url=pub_b64,
+                anchors=[a for a, _ in parsed_anchors],
+                receipts_by_seq=receipts_by_seq,
+            )
+            errors.extend(p_errs)
+            codes.extend(p_codes)
+
+    # R10: split-view / equivocation against the immutable anchor store (only when supplied).
+    if immutable_anchor_dir is not None:
+        imm, imm_errs = load_immutable_anchors(immutable_anchor_dir)
+        if imm is None:
+            errors.extend(imm_errs)
+            codes.append("E_ANCHOR_REFERENCE_MISSING")
+        else:
+            sessions = {a.get("session_id") for a, _ in parsed_anchors if isinstance(a.get("session_id"), str)}
+            sessions |= {r.get("session_id") for r, _ in receipts_by_seq.values() if isinstance(r.get("session_id"), str)}
+            s_errs, s_codes = check_split_view(
+                bundle_anchors=[a for a, _ in parsed_anchors],
+                receipts_by_seq=receipts_by_seq,
+                immutable_anchors=imm,
+                session_ids=sessions,
+            )
+            errors.extend(s_errs)
+            codes.extend(s_codes)
 
     external_retrievable = len(receipts_by_seq)
     external_evidence_ok = len(errors) == 0 and committed_count > 0 and external_retrievable == committed_count
@@ -318,7 +484,14 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
     if not local_trace_exists:
         missing_seqs = list(range(1, committed_count + 1))
     else:
-        for line_no, raw_line in enumerate(local_trace_file.read_text(encoding="utf-8").splitlines(), start=1):
+        try:
+            local_lines = _read_utf8(local_trace_file).splitlines()
+        except StrictJsonError as exc:
+            local_lines = []
+            local_strict_errors.append(f"local_trace.jsonl: {exc.code}: {exc.message}")
+            codes.extend(_strict_codes(exc))
+            extra_or_forged_count += 1
+        for line_no, raw_line in enumerate(local_lines, start=1):
             if not raw_line.strip():
                 continue
             local_trace_count += 1
@@ -327,7 +500,7 @@ def verify_bundle(bundle_dir: str | Path, *, check_manifest: bool = True) -> Ver
             except StrictJsonError as exc:
                 strict_json_rejections += 1
                 local_strict_errors.append(f"local_trace line {line_no}: {exc.code}: {exc.message}")
-                codes.append(exc.code)
+                codes.extend(_strict_codes(exc))
                 extra_or_forged_count += 1
                 continue
             lseq = lrec.get("seq")
@@ -456,14 +629,21 @@ def verify_cross_target_logs(log_paths: list[str | Path]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="idemcore-fr-verify",
-        description="Idemcore Flight Recorder Offline Auditor Verifier (strict JSON).",
+        description="Idemcore Flight Recorder Offline Auditor Verifier (strict JSON, PR #26 aligned).",
     )
     parser.add_argument("bundle_dir", help="Path to Level-C auditor bundle directory")
     parser.add_argument("--no-manifest", action="store_true", help="Skip MANIFEST.sha256 check")
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
+    parser.add_argument("--key-registry", help="Key registry JSON (R9 revocation policy); default: bundle key_registry.json if present")
+    parser.add_argument("--immutable-anchors", help="Directory of anchors committed to the immutable anchor store (R10 split-view check)")
     args = parser.parse_args(argv)
 
-    rep = verify_bundle(args.bundle_dir, check_manifest=not args.no_manifest)
+    rep = verify_bundle(
+        args.bundle_dir,
+        check_manifest=not args.no_manifest,
+        key_registry=args.key_registry,
+        immutable_anchor_dir=args.immutable_anchors,
+    )
     if args.json:
         print(json.dumps(rep.as_dict(), indent=2, sort_keys=True))
     else:

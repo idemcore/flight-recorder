@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Strict JSON parsing aligned with idemcore-verifier (53a601f).
+"""Strict JSON parsing aligned with idemcore-verifier PR #26 (53a601f).
 
 Rules enforced on raw JSON text before any cryptographic verification:
 1. Duplicate object keys at any nesting depth are rejected (E_DUPLICATE_KEY) with JSON paths.
 2. Non-integer numbers — including integral floats and exponent notation (20.0, 1.5e2, 15e1) —
    are rejected (E_NON_INTEGER_NUMBER) because canonical JSON allows whole numbers only.
 3. NaN, Infinity, and -Infinity are rejected (E_INVALID_JSON).
-4. Nesting depth deeper than MAX_JSON_DEPTH (64) is rejected (E_JSON_DEPTH).
+4. Nesting depth deeper than MAX_JSON_DEPTH (32, same as idemcore-verifier) is rejected (E_JSON_DEPTH).
+5. Input that is not valid UTF-8 is rejected (E_INVALID_UTF8); lone (unpaired) UTF-16 surrogates,
+   literal or written as \\uD800-\\uDFFF escapes, in strings or object keys are rejected (E_LONE_SURROGATE).
+6. Canonical JSON (RFC 8785) sorts object keys by UTF-16 code units, so supplementary-plane keys
+   (encoded as surrogate pairs starting at U+D800) sort before U+E000..U+FFFF keys.
 """
 
 from __future__ import annotations
@@ -16,7 +20,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Any
 
-MAX_JSON_DEPTH = 64
+MAX_JSON_DEPTH = 32
 MAX_SAFE_INT = 2**53 - 1
 
 
@@ -64,10 +68,41 @@ def json_depth(text: str) -> int:
     return best
 
 
-def loads_strict_json(text: str, *, root_label: str = "$") -> Any:
-    """Parse raw JSON text strictly, rejecting duplicate keys, floats/exponents, NaN/Inf, deep nesting."""
+def _has_lone_surrogate(s: str) -> bool:
+    return any(0xD800 <= ord(ch) <= 0xDFFF for ch in s)
+
+
+def _find_lone_surrogates(obj: Any, path: str = "$") -> list[str]:
+    found: list[str] = []
+    stack: list[tuple[str, Any]] = [(path, obj)]
+    while stack:
+        p, v = stack.pop()
+        if isinstance(v, str):
+            if _has_lone_surrogate(v):
+                found.append(p)
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                if isinstance(k, str) and _has_lone_surrogate(k):
+                    found.append(f"{p}.<key>")
+                stack.append((f"{p}.{k}" if isinstance(k, str) else p, x))
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                stack.append((f"{p}[{i}]", x))
+    return sorted(found)
+
+
+def loads_strict_json(text: str | bytes, *, root_label: str = "$") -> Any:
+    """Parse raw JSON text strictly, rejecting duplicate keys, floats/exponents, NaN/Inf, deep nesting,
+    invalid UTF-8 bytes and lone surrogates."""
+    if isinstance(text, (bytes, bytearray)):
+        try:
+            text = bytes(text).decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise StrictJsonError("E_INVALID_UTF8", f"invalid UTF-8 ({exc.reason})") from exc
     if not isinstance(text, str):
         raise StrictJsonError("E_INVALID_JSON", "input is not a string")
+    if _has_lone_surrogate(text):
+        raise StrictJsonError("E_LONE_SURROGATE", f"lone surrogate in {root_label}")
     if json_depth(text) > MAX_JSON_DEPTH:
         raise StrictJsonError("E_JSON_DEPTH", f"JSON nesting exceeds {MAX_JSON_DEPTH} levels")
 
@@ -119,6 +154,10 @@ def loads_strict_json(text: str, *, root_label: str = "$") -> Any:
             paths=float_tokens,
         )
 
+    lone = _find_lone_surrogates(parsed, root_label)
+    if lone:
+        raise StrictJsonError("E_LONE_SURROGATE", f"lone surrogate in {root_label}", paths=lone)
+
     return parsed
 
 
@@ -132,7 +171,11 @@ def check_strict_json(text: str, *, root_label: str = "$") -> StrictJsonResult:
 
 
 def _assert_canonical_values(obj: Any, path: str = "$") -> None:
-    if isinstance(obj, bool) or obj is None or isinstance(obj, str):
+    if isinstance(obj, str):
+        if _has_lone_surrogate(obj):
+            raise StrictJsonError("E_LONE_SURROGATE", f"lone surrogate at {path}")
+        return
+    if isinstance(obj, bool) or obj is None:
         return
     if isinstance(obj, int):
         if abs(obj) > MAX_SAFE_INT:
@@ -144,6 +187,8 @@ def _assert_canonical_values(obj: Any, path: str = "$") -> None:
         for k, v in obj.items():
             if not isinstance(k, str):
                 raise StrictJsonError("E_INVALID_JSON", f"non-string object key at {path}")
+            if _has_lone_surrogate(k):
+                raise StrictJsonError("E_LONE_SURROGATE", f"lone surrogate in object key at {path}")
             _assert_canonical_values(v, f"{path}.{k}")
         return
     if isinstance(obj, list):
@@ -153,10 +198,24 @@ def _assert_canonical_values(obj: Any, path: str = "$") -> None:
     raise StrictJsonError("E_INVALID_JSON", f"unsupported JSON type {type(obj).__name__} at {path}")
 
 
+def utf16_sort_key(key: str) -> bytes:
+    """RFC 8785 section 3.2.3: object keys are sorted by their UTF-16 code units."""
+    return key.encode("utf-16-be")
+
+
+def _utf16_sorted(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {k: _utf16_sorted(obj[k]) for k in sorted(obj.keys(), key=utf16_sort_key)}
+    if isinstance(obj, list):
+        return [_utf16_sorted(v) for v in obj]
+    return obj
+
+
 def canonical_json_bytes(obj: Any) -> bytes:
-    """Deterministic UTF-8 canonical JSON bytes: sorted keys, compact separators, whole numbers only."""
+    """Deterministic UTF-8 canonical JSON bytes (RFC 8785): keys sorted by UTF-16 code units,
+    compact separators, whole numbers only, lone surrogates rejected."""
     _assert_canonical_values(obj)
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(_utf16_sorted(obj), sort_keys=False, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
 def canonical_json_str(obj: Any) -> str:

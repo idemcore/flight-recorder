@@ -8,7 +8,7 @@ Sits outside the agent sandbox on the only allowed egress path:
 - Anchors signed idemcore-audit-root/r1 roots periodically (checkpoint_every) and on session close.
 - FAIL-CLOSED: if receipt signing or anchor commit fails, refuses to return model output (HTTP 503).
 - Records ONLY gateway/receipt wrapper overhead (receipt bytes, anchor bytes, wrapper calls) —
-  ZERO core compute timings or speed numbers.
+  ZERO core compute timings or speed numbers (Rule R0 / D7).
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ UpstreamCallable = Callable[[dict[str, Any]], UpstreamResult]
 
 @dataclass
 class WrapperOverheadStats:
-    """Public-safe overhead counters: byte sizes and wrapper counts only (ZERO timings/speeds)."""
+    """R0/D7-compliant overhead counters: byte sizes and wrapper counts only (ZERO timings/speeds)."""
 
     wrapper_calls: int = 0
     receipt_count: int = 0

@@ -1,0 +1,20 @@
+[Unit]
+Description=Idemcore Flight Recorder hourly 2-layer CPU Red/Blue regression gate + seeded adversarial fuzzer (no GPU)
+After=network.target
+
+[Service]
+Type=oneshot
+User=idemcore-fr
+Group=idemcore-fr
+Environment=PYTHONPATH=/opt/idemcore-flight-recorder:/opt/idemcore-flight-recorder/vendor
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HOME=/var/lib/idemcore-flight-recorder
+ExecStart=/usr/bin/python3 /opt/idemcore-flight-recorder/hourly_red_blue_fuzz.py
+RuntimeMaxSec=10min
+TimeoutStartSec=10min
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/idemcore-flight-recorder
+PrivateTmp=true
+PrivateNetwork=true

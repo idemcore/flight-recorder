@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Reusable Live AMD MI300X Replay runner.
+"""Reusable Live AMD MI300X Replay runner (ICS-N addendum #8019585689).
 
 Usage:
   idemcore-fr-live-replay --live-replay-url <openai-compatible-endpoint> \
@@ -10,7 +10,7 @@ Executes live inference calls through the mandatory Flight Recorder gateway,
 persists signed receipts + idemcore-audit-root/r1 into the retention-locked R2 bucket,
 and regenerates latest.json + the Level-C Independent Auditor Package.
 Public evidence fields only: chip name (AMD MI300X), PASS/FAIL, hashes, Merkle root,
-R2 lock proof, and 1-command self-verify. Zero core internals, timings, or cost figures.
+R2 lock proof, and 1-command self-verify. Zero core internals, timings, or spend figures.
 """
 
 from __future__ import annotations
@@ -83,8 +83,8 @@ def run_live_hardware_replay(
         cf_token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
         if cf_token:
             anchor_writer = R2LockAnchorWriter(
-                account_id=os.environ.get("IDEMCORE_R2_ACCOUNT_ID", ""),
-                bucket=os.environ.get("IDEMCORE_R2_BUCKET", ""),
+                account_id=os.environ.get("IDEMCORE_R2_ACCOUNT_ID", "7fd24dafc2bca70a1a94d723fc75d8ac"),
+                bucket=os.environ.get("IDEMCORE_R2_BUCKET", "idemcore-flight-recorder-staging"),
                 api_token=cf_token,
                 prefix="anchors/",
                 verify_lock_on_init=True,
