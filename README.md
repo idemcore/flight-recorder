@@ -7,10 +7,10 @@ A repeatable Red/Blue adversarial harness and offline-verifiable evidence pipeli
 - **Pluggable WORM AnchorWriter (`anchor.py`)**: Supports retention-locked object storage (`R2LockAnchorWriter`), S3 Object Lock (`S3LockAnchorWriter`), an extension hook for external transparency logs / SCITT (`TransparencyLogHook`), and an explicitly labeled local test backend (`LocalImmutableHarnessWriter`, `local-harness-not-remote-worm`).
 - **Signed Merkle Audit Roots (`merkle.py`)**: Publishes signed `idemcore-audit-root/r1` roots periodically and on session close.
 - **Strict Offline Verifier (`verifier.py`)**: Strict canonical JSON validation (RFC 8259 / integer-exact), aligned with `idemcore-verifier` (rejects duplicate keys, exponent/fraction numbers, `NaN`/`Infinity`); separates **Evidence Availability** from **Evidence Integrity / Local Tamper Detection**.
-- **Level-C Independent Auditor Package (`bundle.py`)**: Exports `MANIFEST.sha256`, signed receipts, audit chain, external anchors, and 1-command `verify.sh`.
+- **Level-C Self-Verifiable Bundle (`bundle.py`)** (a package anyone can verify independently, not a third-party certification): Exports `MANIFEST.sha256`, signed receipts, audit chain, external anchors, and 1-command `verify.sh`.
 
 ## Scope & Boundaries
-Inference-layer flight recording **complements (does not replace)** policy engines, tool gateways, sandboxing, or access control. Public overhead reporting covers gateway/receipt wrapper byte sizes and call counts.
+Inference-layer flight recording **complements (does not replace)** policy engines, tool gateways, sandboxing, or access control. Public overhead reporting covers gateway/receipt wrapper byte sizes and call counts. Core inference timing is out of scope; any overhead figure refers only to the optional gateway wrapper (Ed25519 sign + Merkle append outside the core).
 
 ## Canonical JSON
 - Canonicalization follows RFC 8259 JSON with Idemcore's deterministic integer-exact canonical profile, aligned with RFC 8785 (JCS) principles and rejecting ambiguous floats (duplicate keys, exponent or fraction forms, NaN/Infinity). Public test vectors: https://github.com/idemcore/idemcore-verifier/tree/main/tests/vectors
@@ -25,6 +25,25 @@ VI:
 - **Khóa bảo toàn WORM và miền quản trị:** Bản demo dùng thời hạn lưu giữ 86400s chỉ để minh họa việc từ chối xóa cứng (mã 10069). Triển khai production dùng S3 Object Lock chế độ Compliance với thời hạn lưu giữ nhiều năm (ví dụ 1-7 năm), trong một tài khoản quản trị độc lập, tách khỏi vận hành cổng và tác nhân.
 - **Vòng đời khóa và dấu thời gian:** Bản demo dùng khóa Ed25519 được ghim và gốc neo ngoài hệ thống. Xoay vòng/thu hồi khóa và dấu thời gian tin cậy của bên thứ ba (RFC 3161 TSA hoặc nhật ký minh bạch công khai) là các kiểm soát cấp production.
 - **Hoàn tác B3 và tích hợp tác nhân:** Khi đóng an toàn với HTTP 503, việc hoàn tác seq không phát hành đầu ra mô hình nào, nhờ đó tránh khoảng trống âm thầm trong các biên lai đã cam kết. Flight Recorder là lớp bằng chứng suy luận bằng mật mã, tích hợp qua receipt_id vào các framework tác nhân hiện có (ví dụ tracing của OpenAI Agents SDK).
+
+## Transparency: Three Separate PASS Levels
+
+A PASS in this repository is an Idemcore test or replay result. It is not a third-party certification. The Level-C package is a bundle that anyone can verify independently; it is not an audit report.
+
+| Level | Status | What it covers |
+|---|---|---|
+| (a) Internal reproducible test PASS | PASS, with R8 PENDING | The fixed regression gate on the rolling gateway harness: 15/16 PASS, 0 FAIL, 1 PENDING (R8). R9 (signing-key revocation) passes 9/9 cases and R10 (gateway split-view equivocation) passes 6/6 cases. R8, the remote retention-lock delete probe, is intentionally PENDING because the gateway holds no remote credential. The same harness runs an hourly CPU Red/Blue check with an 8-class seeded fuzzer. |
+| (b) Cross-hardware independent replay PASS | PASS for the archived proofs; same-model tier pending | NVIDIA <-> AMD: the archived cross-hardware proofs of 2026-12-24 (see "B5 Evidence Tiers" and "Symmetric Cross-Hardware Verification" below). The same-model `B5 Tier (d)` run (`NousResearch/Meta-Llama-3.1-8B-Instruct`, AWS NVIDIA L40S <-> AMD MI300X) is reserved and pending (`PENDING_SAME_MODEL_XHW`); it is not marked PASS and has no published hashes. |
+| (c) External third-party audit | Open / not yet certified | Self-verifiable today via Level-C bundle; independent third-party audit open / not yet certified. |
+
+## Transparency: Receipt Size and Overhead Boundary
+
+- **646 bytes per receipt** is the size of the *signed receipt wrapper* per inference call (average over 5 receipts; the signed `idemcore-audit-root/r1` anchor averages 590 bytes). Total session storage also includes the anchor root, the Merkle proofs, and the retention period (1-7 years).
+- **Overhead boundary:** core inference timing is out of scope for this project documentation. Any overhead figure refers only to the optional gateway wrapper (Ed25519 signing + Merkle append outside the core), measured in bytes and call counts. No inference-core performance figures of any kind are reported here.
+
+## Rolling Gateway Checks vs Archived Cross-Hardware Proofs
+
+This public repository and the downloadable Level-C bundle contain the archived evidence of 2026-12-24: the B5 live AWS A10G replay and the symmetric cross-hardware verification (AWS NVIDIA A10G <-> AMD MI300X), which anyone can check offline with `./verify.sh`. The rolling checks (hourly CPU Red/Blue + 8-class seeded fuzzer, the 16-scenario Layer 1 gate including R9 key revocation and R10 split-view equivocation, and the daily GPU replay) run on a gateway harness that is not part of this public repository yet. Those rolling runs are `local` demo checks on the gateway: they use the `local` anchor harness, not remote WORM storage, and they are strictly separate from the archived cross-hardware proofs of 2026-12-24. The same-model `B5 Tier (d)` slot stays pending.
 
 ## B5 Evidence Tiers
 Three separate evidence tiers, each with its own status:
