@@ -1,0 +1,47 @@
+=== 1. Checking MANIFEST.sha256 ===
+README_AUDIT.md: OK
+anchor_metadata.json: OK
+anchors/0001-checkpoint-seq0002.json: OK
+anchors/0002-checkpoint-seq0004.json: OK
+anchors/0003-session_close-seq0005.json: OK
+audit_chain.jsonl: OK
+cross_target_replay.json: OK
+local_trace.jsonl: OK
+public_key.json: OK
+receipts/receipt-0001.json: OK
+receipts/receipt-0002.json: OK
+receipts/receipt-0003.json: OK
+receipts/receipt-0004.json: OK
+receipts/receipt-0005.json: OK
+verify.sh: OK
+=== 2. Running idemcore-fr-verify (strict JSON, Ed25519, Merkle proofs, anchors) ===
+{
+  "anchors_verified": 3,
+  "bundle_dir": "redblue-bundle",
+  "check_codes": [],
+  "errors": [],
+  "evidence_availability": {
+    "anchors_verified": 3,
+    "availability_ratio": "5/5",
+    "external_committed_count": 5,
+    "external_retrievable_count": 5,
+    "status": "PASS"
+  },
+  "evidence_integrity": {
+    "edited_seqs": [],
+    "extra_or_forged_count": 0,
+    "local_strict_errors": [],
+    "local_trace_count": 5,
+    "local_trace_exists": true,
+    "missing_seqs": [],
+    "seq_order_violation": false,
+    "status": "CLEAN",
+    "strict_json_rejections": 0,
+    "tamper_detected": false,
+    "truncated_tail": false
+  },
+  "external_evidence_ok": true,
+  "manifest_ok": true,
+  "merkle_proofs_checked": 11,
+  "ok": true
+}

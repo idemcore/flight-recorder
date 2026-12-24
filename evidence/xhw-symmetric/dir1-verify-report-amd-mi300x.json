@@ -1,0 +1,105 @@
+{
+  "case": "FLIGHT-RECORDER-XHW Direction 1 (AWS NVIDIA A10G -> AMD MI300X) independent Level-C verification",
+  "verifier_host_gpu": "AMD Instinct MI300X VF",
+  "source": "archived Flight Recorder source @ 9ba0b6c37b5bbac2600c4e4906109308f6006b0d; bundle source-pins byte-identical to 9ba0b6c src",
+  "input_prefix": "archived-evidence/xhw-symmetric-direction-1/",
+  "input_files": 131,
+  "input_SHA256SUMS_sha256": "3a0ec04a940b44a736f8d492cb3e826ea36803d4ba702bbdfcda33c2b74c710c",
+  "input_sha256sum_c": "130/130 OK (SHA256SUMS lists the other 130 files)",
+  "level_c_blue_live": {
+    "session": "fr-live-gpu-20261224T131815Z",
+    "verify_rc": 0,
+    "ok": true,
+    "availability": "2/2",
+    "anchors_verified": 2,
+    "merkle_proofs_checked": 4,
+    "integrity": "CLEAN",
+    "replay_digest": "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808",
+    "merkle_root": "b32c22589058debdf78214e0636a0c261b9c4716367971188e0cca8b9bee684d",
+    "matches_handoff": true
+  },
+  "level_c_red_blue": {
+    "session": "fr-demo-20261224T131854Z",
+    "verify_rc": 0,
+    "ok": true,
+    "availability": "5/5",
+    "anchors_verified": 3,
+    "merkle_proofs_checked": 11,
+    "integrity": "CLEAN",
+    "final_merkle_root": "592cc63f6244450ba0af802208d2bfa3a2014b73031d1ac759d1325cffa63963",
+    "scenarios": [
+      [
+        "B1",
+        "PASS"
+      ],
+      [
+        "B2",
+        "PASS"
+      ],
+      [
+        "B3",
+        "PASS"
+      ],
+      [
+        "B4",
+        "PASS"
+      ],
+      [
+        "B5",
+        "PENDING_HARDWARE_WINDOW"
+      ],
+      [
+        "B6",
+        "PASS"
+      ],
+      [
+        "R1",
+        "PASS"
+      ],
+      [
+        "R2",
+        "PASS"
+      ],
+      [
+        "R3",
+        "PASS"
+      ],
+      [
+        "R4",
+        "PASS"
+      ],
+      [
+        "R5",
+        "PASS"
+      ],
+      [
+        "R6",
+        "PASS"
+      ],
+      [
+        "R7",
+        "PASS"
+      ],
+      [
+        "R8",
+        "PASS"
+      ]
+    ]
+  },
+  "tamper_copies": {
+    "detected": "6/6",
+    "lines": [
+      "R1 rc=1 ok=False TAMPER_DETECTED tamper=True avail=2/2 missing=[1, 2] edited=[] forged=0 truncated=True codes=[]",
+      "R2 rc=1 ok=False TAMPER_DETECTED tamper=True avail=2/2 missing=[2] edited=[] forged=0 truncated=True codes=[]",
+      "R3 rc=1 ok=False TAMPER_DETECTED tamper=True avail=2/2 missing=[] edited=[2] forged=0 truncated=False codes=[]",
+      "R4 rc=1 ok=False TAMPER_DETECTED tamper=True avail=2/2 missing=[1, 2] edited=[] forged=0 truncated=True codes=[]",
+      "R5 rc=1 ok=False TAMPER_DETECTED tamper=True avail=2/2 missing=[] edited=[] forged=1 truncated=False codes=[]",
+      "R6 rc=1 ok=False TAMPER_DETECTED tamper=True avail=2/2 missing=[1, 2] edited=[] forged=2 truncated=True codes=['E_DUPLICATE_KEY', 'E_NON_INTEGER_NUMBER']"
+    ],
+    "note": "verified with --no-manifest as REPRO_AMD_MI300X.md prescribes; tampered copies also mismatch their own MANIFEST.sha256"
+  },
+  "worm_anchors_readonly_get": "5/5",
+  "optional_fresh_live_replay_on_mi300x": "not run (optional in REPRO; fresh MI300X live replay already done in Direction 2 with Llama-3.1-8B-Instruct)",
+  "model_note": "A10G Direction 1 used Qwen/Qwen2.5-1.5B-Instruct; MI300X Direction 2 used Llama-3.1-8B-Instruct",
+  "overall": "PASS"
+}

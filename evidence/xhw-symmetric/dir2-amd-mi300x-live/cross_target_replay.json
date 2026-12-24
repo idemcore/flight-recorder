@@ -1,0 +1,25 @@
+{
+  "live_hardware_replay": {
+    "anchor_backend": "retention-locked-object-storage",
+    "anchor_id": "retention-locked-object-storage/anchors/fr-live-gpu-20261224T132936Z/0002-session_close-seq0002.json",
+    "anchor_sha256": "5fc09e2b2cf6b84d0d93fc37abb53c0bb4b4ddf38d196d581a5927ef830f622a",
+    "calls_recorded": 2,
+    "hardware_target": "AMD Instinct MI300X",
+    "identical_replay_hashes": true,
+    "merkle_root": "e31368c8ebdeecfbf820ffbab2b45dd8eb6a6340629d129443a90ec2d4975348",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "r2_lock_proof": {
+      "delete_rejected": true,
+      "error_code": 10069,
+      "message": "The object is locked by the bucket policy."
+    },
+    "response_digests": [
+      "6096be1a259df18e9e3b7a18b667355ff8ade196c1dcc8a5fbc653e805eb9e6e",
+      "6096be1a259df18e9e3b7a18b667355ff8ade196c1dcc8a5fbc653e805eb9e6e"
+    ],
+    "retention_rule": "fr-worm-anchors-1d:Age:86400",
+    "self_verify_command": "./verify.sh",
+    "session_id": "fr-live-gpu-20261224T132936Z",
+    "status": "PASS"
+  }
+}

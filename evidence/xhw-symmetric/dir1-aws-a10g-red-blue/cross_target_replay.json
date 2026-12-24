@@ -1,0 +1,51 @@
+{
+  "logs": [
+    {
+      "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "file": "nvidia_a100.log",
+      "ok": true,
+      "positions": 424
+    },
+    {
+      "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "file": "nvidia_b200.log",
+      "ok": true,
+      "positions": 424
+    },
+    {
+      "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "file": "nvidia_h100.log",
+      "ok": true,
+      "positions": 424
+    },
+    {
+      "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "file": "nvidia_h200.log",
+      "ok": true,
+      "positions": 424
+    },
+    {
+      "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "file": "nvidia_l40s.log",
+      "ok": true,
+      "positions": 424
+    },
+    {
+      "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "file": "nvidia_rtx_5090.log",
+      "ok": true,
+      "positions": 424
+    },
+    {
+      "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "file": "nvidia_rtx_pro_6000.log",
+      "ok": true,
+      "positions": 424
+    }
+  ],
+  "pairwise_bit_exact": true,
+  "shared_chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+  "status": "PASS",
+  "targets_compared": 7,
+  "unique_chain_digests": 1
+}

@@ -1,0 +1,47 @@
+{
+  "anchor_receipts": [
+    {
+      "anchor_id": "retention-locked-object-storage/anchors/fr-demo-20261224T131854Z/0001-checkpoint-seq0002.json",
+      "backend_kind": "retention-locked-object-storage",
+      "bytes_written": 589,
+      "object_key": "anchors/fr-demo-20261224T131854Z/0001-checkpoint-seq0002.json",
+      "remote_worm": true,
+      "retention_locked": true,
+      "retention_rule": "fr-worm-anchors-1d:Age:86400",
+      "sha256": "aa9f0595c2cac422137e61d2798b181192f2f172ca586151d19c862be068f391"
+    },
+    {
+      "anchor_id": "retention-locked-object-storage/anchors/fr-demo-20261224T131854Z/0002-checkpoint-seq0004.json",
+      "backend_kind": "retention-locked-object-storage",
+      "bytes_written": 589,
+      "object_key": "anchors/fr-demo-20261224T131854Z/0002-checkpoint-seq0004.json",
+      "remote_worm": true,
+      "retention_locked": true,
+      "retention_rule": "fr-worm-anchors-1d:Age:86400",
+      "sha256": "09174d77cb53a141d937844101ddacb3ef4cb0e8ee5292052490fc192b91a3e3"
+    },
+    {
+      "anchor_id": "retention-locked-object-storage/anchors/fr-demo-20261224T131854Z/0003-session_close-seq0005.json",
+      "backend_kind": "retention-locked-object-storage",
+      "bytes_written": 592,
+      "object_key": "anchors/fr-demo-20261224T131854Z/0003-session_close-seq0005.json",
+      "remote_worm": true,
+      "retention_locked": true,
+      "retention_rule": "fr-worm-anchors-1d:Age:86400",
+      "sha256": "b012574e92f50fb50b19907e68f330abe6bb42b1a81f11c38a500d05b1e26dcf"
+    }
+  ],
+  "backend_kind": "retention-locked-object-storage",
+  "remote_worm": true,
+  "wrapper_overhead": {
+    "anchor_bytes_avg": 590,
+    "anchor_bytes_total": 1770,
+    "anchor_count": 3,
+    "audit_event_bytes_total": 3024,
+    "receipt_bytes_avg": 646,
+    "receipt_bytes_total": 3234,
+    "receipt_count": 5,
+    "scope_note": "Gateway/receipt wrapper metadata size and call counts only; excludes model compute.",
+    "wrapper_calls": 5
+  }
+}

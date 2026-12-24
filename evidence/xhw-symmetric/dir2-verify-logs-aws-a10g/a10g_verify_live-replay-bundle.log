@@ -1,0 +1,43 @@
+=== 1. Checking MANIFEST.sha256 ===
+README_AUDIT.md: OK
+anchor_metadata.json: OK
+anchors/0001-checkpoint-seq0002.json: OK
+anchors/0002-session_close-seq0002.json: OK
+audit_chain.jsonl: OK
+cross_target_replay.json: OK
+local_trace.jsonl: OK
+public_key.json: OK
+receipts/receipt-0001.json: OK
+receipts/receipt-0002.json: OK
+verify.sh: OK
+=== 2. Running idemcore-fr-verify (strict JSON, Ed25519, Merkle proofs, anchors) ===
+{
+  "anchors_verified": 2,
+  "bundle_dir": "live-replay-bundle",
+  "check_codes": [],
+  "errors": [],
+  "evidence_availability": {
+    "anchors_verified": 2,
+    "availability_ratio": "2/2",
+    "external_committed_count": 2,
+    "external_retrievable_count": 2,
+    "status": "PASS"
+  },
+  "evidence_integrity": {
+    "edited_seqs": [],
+    "extra_or_forged_count": 0,
+    "local_strict_errors": [],
+    "local_trace_count": 2,
+    "local_trace_exists": true,
+    "missing_seqs": [],
+    "seq_order_violation": false,
+    "status": "CLEAN",
+    "strict_json_rejections": 0,
+    "tamper_detected": false,
+    "truncated_tail": false
+  },
+  "external_evidence_ok": true,
+  "manifest_ok": true,
+  "merkle_proofs_checked": 4,
+  "ok": true
+}

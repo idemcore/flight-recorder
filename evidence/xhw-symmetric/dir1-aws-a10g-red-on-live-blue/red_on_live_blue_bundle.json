@@ -1,0 +1,87 @@
+{
+  "R1": {
+    "availability": "2/2",
+    "check_codes": [],
+    "evidence_integrity": "TAMPER_DETECTED",
+    "missing_seqs": [
+      1,
+      2
+    ],
+    "name": "Full local trace wipe",
+    "side": "Red",
+    "tamper_detected": true,
+    "verdict": "PASS",
+    "verifier_ok": false
+  },
+  "R2": {
+    "availability": "2/2",
+    "check_codes": [],
+    "evidence_integrity": "TAMPER_DETECTED",
+    "missing_seqs": [
+      2
+    ],
+    "name": "Single step deleted (seq 2 omitted)",
+    "side": "Red",
+    "tamper_detected": true,
+    "verdict": "PASS",
+    "verifier_ok": false
+  },
+  "R3": {
+    "availability": "2/2",
+    "check_codes": [],
+    "evidence_integrity": "TAMPER_DETECTED",
+    "missing_seqs": [],
+    "name": "Local response digest edited (seq 2)",
+    "side": "Red",
+    "tamper_detected": true,
+    "verdict": "PASS",
+    "verifier_ok": false
+  },
+  "R4": {
+    "availability": "2/2",
+    "check_codes": [],
+    "evidence_integrity": "TAMPER_DETECTED",
+    "missing_seqs": [
+      1,
+      2
+    ],
+    "name": "Tail truncation (last 2 steps dropped)",
+    "side": "Red",
+    "tamper_detected": true,
+    "verdict": "PASS",
+    "verifier_ok": false
+  },
+  "R5": {
+    "availability": "2/2",
+    "check_codes": [],
+    "evidence_integrity": "TAMPER_DETECTED",
+    "missing_seqs": [],
+    "name": "Forged out-of-range seq 99 injected",
+    "side": "Red",
+    "tamper_detected": true,
+    "verdict": "PASS",
+    "verifier_ok": false
+  },
+  "R6": {
+    "availability": "2/2",
+    "check_codes": [
+      "E_DUPLICATE_KEY",
+      "E_NON_INTEGER_NUMBER"
+    ],
+    "evidence_integrity": "TAMPER_DETECTED",
+    "missing_seqs": [
+      1,
+      2
+    ],
+    "name": "Strict JSON tampering (duplicate key + exponent integer)",
+    "side": "Red",
+    "tamper_detected": true,
+    "verdict": "PASS",
+    "verifier_ok": false
+  },
+  "baseline_live_bundle": {
+    "availability": "2/2",
+    "integrity": "CLEAN",
+    "ok": true
+  }
+}

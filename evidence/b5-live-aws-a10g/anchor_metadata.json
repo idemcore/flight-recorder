@@ -1,0 +1,37 @@
+{
+  "anchor_receipts": [
+    {
+      "anchor_id": "retention-locked-object-storage/anchors/fr-live-gpu-20261224T044225Z/0001-checkpoint-seq0002.json",
+      "backend_kind": "retention-locked-object-storage",
+      "bytes_written": 593,
+      "object_key": "anchors/fr-live-gpu-20261224T044225Z/0001-checkpoint-seq0002.json",
+      "remote_worm": true,
+      "retention_locked": true,
+      "retention_rule": "fr-worm-anchors-1d:Age:86400",
+      "sha256": "d727dc64ed48bca018ecfcfc2db4152dfa6803317ff45cd54e82b336c9a60d51"
+    },
+    {
+      "anchor_id": "retention-locked-object-storage/anchors/fr-live-gpu-20261224T044225Z/0002-session_close-seq0002.json",
+      "backend_kind": "retention-locked-object-storage",
+      "bytes_written": 596,
+      "object_key": "anchors/fr-live-gpu-20261224T044225Z/0002-session_close-seq0002.json",
+      "remote_worm": true,
+      "retention_locked": true,
+      "retention_rule": "fr-worm-anchors-1d:Age:86400",
+      "sha256": "55f1d4b6b2aad192ca4abbacc311c6df777fa1db24489a280f2141436fd17fbb"
+    }
+  ],
+  "backend_kind": "retention-locked-object-storage",
+  "remote_worm": true,
+  "wrapper_overhead": {
+    "anchor_bytes_avg": 594,
+    "anchor_bytes_total": 1189,
+    "anchor_count": 2,
+    "audit_event_bytes_total": 1220,
+    "receipt_bytes_avg": 657,
+    "receipt_bytes_total": 1314,
+    "receipt_count": 2,
+    "scope_note": "Gateway/receipt wrapper metadata size and call counts only; excludes model compute.",
+    "wrapper_calls": 2
+  }
+}

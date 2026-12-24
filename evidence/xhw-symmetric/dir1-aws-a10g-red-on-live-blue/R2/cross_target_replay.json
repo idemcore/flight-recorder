@@ -1,0 +1,25 @@
+{
+  "live_hardware_replay": {
+    "anchor_backend": "retention-locked-object-storage",
+    "anchor_id": "retention-locked-object-storage/anchors/fr-live-gpu-20261224T131815Z/0002-session_close-seq0002.json",
+    "anchor_sha256": "42e5712c4bf680d3aac8faf7ec0019d66decabe5d67ea9ae3327f56ed2d6f2e6",
+    "calls_recorded": 2,
+    "hardware_target": "Live GPU Replay (AWS EC2 g5.2xlarge / NVIDIA A10G)",
+    "identical_replay_hashes": true,
+    "merkle_root": "b32c22589058debdf78214e0636a0c261b9c4716367971188e0cca8b9bee684d",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "r2_lock_proof": {
+      "delete_rejected": true,
+      "error_code": 10069,
+      "message": "The object is locked by the bucket policy."
+    },
+    "response_digests": [
+      "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808",
+      "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808"
+    ],
+    "retention_rule": "fr-worm-anchors-1d:Age:86400",
+    "self_verify_command": "./verify.sh",
+    "session_id": "fr-live-gpu-20261224T131815Z",
+    "status": "PASS"
+  }
+}
