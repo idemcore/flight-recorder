@@ -84,16 +84,30 @@ The verifier in `src/idemcore_flight_recorder/` applies these checks:
 - B5 Tier (d) same-model cross-vendor: PASS · BIT-EXACT (AWS NVIDIA L40S <-> AMD MI300X).
 - The previous `scorecard_latest.json` was the archived demo scorecard of session `fr-demo-20261224T035222Z` (14/14 scenarios). It is kept unchanged inside the new file under `archived_demo_scorecard`.
 
+## Release Provenance
+
+| Version | Commit | R8 Evidence SHA-256 | B5 Tier (d) SHA-256 | Bundle SHA-256 |
+|---|---|---|---|---|
+| v0.2.0 | `08232398944d833d8e349ef9ec2753bdc136ee3f` | Not included (R8 evidence was added in v0.2.1) | l40s-raw `1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07`<br>mi300x-raw `5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54`<br>mi300x-chat-template `ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b` | Level-C idemcore-flight-recorder-level-c.tar.gz: `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874` (45,812 bytes) |
+| v0.2.1 | `77b9c041b66e90a082e4fadba28f9f921b93e2dd` | `22d6670e6ff9ae4414d304b4adeff7ddf22a8fc658b5f631b0762104a13d675b` | l40s-raw `1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07`<br>mi300x-raw `5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54`<br>mi300x-chat-template `ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b` | Level-C bundle not updated in v0.2.1 (same as v0.2.0): `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`; source archive idemcore-flight-recorder-0.2.1.tar.gz: `c0f25eb7a248db53457b63827997b6158cd3e21468a7a613443426f1589635c7` (144,871 bytes) |
+| v0.2.2 | this tag (see GitHub Release) | `22d6670e6ff9ae4414d304b4adeff7ddf22a8fc658b5f631b0762104a13d675b` | l40s-raw `1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07`<br>mi300x-raw `5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54`<br>mi300x-chat-template `ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b` | Level-C idemcore-flight-recorder-level-c.tar.gz: `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7` (51,151 bytes) |
+
+- Commit is the commit the release tag points to.
+- R8 Evidence SHA-256 is the SHA-256 of evidence/r8-object-lock-probe/r8-probe-evidence-r0.json.
+- B5 Tier (d) SHA-256 values are the SHA-256 of each signed bundle's MANIFEST.sha256 (b5d-same-model-l40s-raw, b5d-same-model-mi300x-raw, b5d-same-model-mi300x-chat-template). They are unchanged across v0.2.0, v0.2.1 and v0.2.2.
+- The v0.2.2 Level-C bundle adds evidence/r8-object-lock-probe/r8-probe-evidence-r0.json and keeps the three B5 Tier (d) signed bundles and the comparison. Its ./verify.sh checks the SHA-256 and structure of both the R8 evidence and the B5 Tier (d) evidence, and exits non-zero if either is missing or changed.
+- The v0.2.2 commit is written as "this tag (see GitHub Release)" because the commit that adds this table is the commit the tag will point to; the GitHub Release page shows it. The v0.2.2 Level-C bundle does not contain this README, so its SHA-256 does not depend on the commit.
+
 ## Level-C download
 
 Combined Level-C bundle: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz
 
-- Size: 45812 bytes
-- SHA-256: `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`
+- Release v0.2.2 (staged; see Release Provenance): 51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`
 - Checksum file: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.SHA256SUMS
-- GitHub Release v0.2.0 (same `.tar.gz`, byte-identical): https://github.com/idemcore/flight-recorder/releases/tag/v0.2.0
+- The v0.2.0 Level-C bundle stays available on GitHub Release v0.2.0: 45,812 bytes, SHA-256 `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`, https://github.com/idemcore/flight-recorder/releases/tag/v0.2.0
+- v0.2.1 did not publish an updated Level-C bundle.
 
-The bundle contains the patched offline verifier, the five archived Level-C bundles, the three B5 Tier (d) signed bundles, and the same-model comparison. Extract it and run `./verify.sh`.
+The v0.2.2 bundle contains the patched offline verifier, the five archived Level-C bundles, the three B5 Tier (d) signed bundles, the same-model comparison, and `evidence/r8-object-lock-probe/r8-probe-evidence-r0.json`. Extract it and run `./verify.sh`, which checks every bundle plus the B5 Tier (d) and R8 evidence.
 
 ## B5 Evidence Tiers
 Three separate evidence tiers, each with its own status:

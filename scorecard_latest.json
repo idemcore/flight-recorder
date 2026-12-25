@@ -1,4 +1,205 @@
 {
+  "release": "v0.2.2",
+  "schema_version": "idemcore-flight-recorder-scorecard/v2",
+  "layer1_fixed_regression": {
+    "anchor_backend": "local",
+    "b5_source_session_id": "fr-live-gpu-20261224T200104Z",
+    "fail": 0,
+    "failed_scenarios": [],
+    "pass": 16,
+    "pending": 0,
+    "pending_scenarios": [],
+    "proof_class": "local_demo_rolling",
+    "r10_split_view": {
+      "cases": 6,
+      "cases_passed": 6,
+      "failed_cases": [],
+      "status": "PASS"
+    },
+    "r8": {
+      "demo_gateway": "local anchor backend, zero S3 credentials",
+      "evidence": "evidence/r8-object-lock-probe/r8-probe-evidence-r0.json",
+      "mode": "isolated-s3-object-lock-compliance-1d",
+      "object_lock_mode": "COMPLIANCE",
+      "payload_sha256": "f9bb8f4d47f0f1408723cef095f4ea3cfa903070e5f510b54ffaa4d41d6cc391",
+      "retain_until_date": "2026-12-26T01:16:59Z",
+      "s3_rejection": "AccessDenied: Access Denied because object protected by object lock.",
+      "status": "PASS",
+      "verified_utc": "2026-12-25T00:17:22Z"
+    },
+    "r8_note": "R8 (attempted deletion of a remote retention-locked audit root): PASS, verified on 2026-12-25 by an isolated dedicated AWS S3 Object Lock probe (us-east-1, COMPLIANCE, 1 day, Block Public Access 4/4, Versioning Enabled, SSE-S3 AES256). AWS S3 Object Lock COMPLIANCE mode itself rejected deletion of the locked object version, with and without --bypass-governance-retention, and rejected retention shortening and the downgrade to GOVERNANCE (AccessDenied: Access Denied because object protected by object lock.). The demo gateway still runs with the local anchor backend and holds zero S3 credentials. Evidence: evidence/r8-object-lock-probe/r8-probe-evidence-r0.json. The archived 2026-12-24 retention-lock delete rejection (code 10069) is recorded separately in archived_demo_scorecard.",
+    "r9_key_revocation": {
+      "cases": 9,
+      "cases_passed": 9,
+      "failed_cases": [],
+      "status": "PASS"
+    },
+    "scenario_status": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS",
+      "B4": "PASS",
+      "B5": "PASS",
+      "B6": "PASS",
+      "R1": "PASS",
+      "R10": "PASS",
+      "R2": "PASS",
+      "R3": "PASS",
+      "R4": "PASS",
+      "R5": "PASS",
+      "R6": "PASS",
+      "R7": "PASS",
+      "R8": "PASS",
+      "R9": "PASS"
+    },
+    "scenario_status_note": "Per-scenario status: every scenario is PASS; pending_scenarios and failed_scenarios are empty.",
+    "scope": "Fixed regression gate on the rolling gateway harness (local anchor harness).",
+    "summary": "16 PASS / 0 FAIL / 0 PENDING out of 16 scenarios",
+    "total": 16
+  },
+  "b5_tier_d_same_model": {
+    "anchor_backend_note": "These same-model bundles use the local anchor harness (local-harness-not-remote-worm), not remote retention-locked storage.",
+    "bundle_sha256": {
+      "b5d-same-model-l40s-raw": "1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07",
+      "b5d-same-model-mi300x-chat-template": "ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b",
+      "b5d-same-model-mi300x-raw": "5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54"
+    },
+    "bundle_sha256_definition": "SHA-256 of the bundle's MANIFEST.sha256 file as included in the Level-C package.",
+    "comparison_response_digest": {
+      "chat_template": "959002ba9537c7269b800440ca0d45ca0c5984ecdffe32577d95ce8b9c181b41",
+      "raw": "9cb58f2b917a3abc12e1abdb91d3a469b7f43625aee3819a6ef3fdf9ebcda89b"
+    },
+    "decoding": {
+      "max_tokens": 128,
+      "seed": 42,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "hardware_pair": "AWS NVIDIA L40S <-> AMD MI300X",
+    "l40s_chat_template_note": "The L40S chat_template run (2 identical repeats) is recorded in the archived capture outputs; the L40S signed Level-C bundle covers the raw mode. The MI300X side has one signed Level-C bundle per mode.",
+    "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "modes": {
+      "chat_template": {
+        "input_token_ids_sha256": "ea65c848c89be1733e93bd3915027ae8093451d0d5c377d1dee3e058491b7d43",
+        "input_tokens": 33,
+        "output_token_ids_sha256": "3a6a20a10c959f6d9800d980a3d8df5c36802b1631cf4eaec1803c51ca78a005",
+        "output_tokens": 128,
+        "response_utf8_bytes": 616,
+        "response_utf8_sha256": "dd24f7034524ceefa89ae23b8c1ed7a721994bfb26a5f5939782a3a8f35c171b",
+        "tokens": "33 -> 128"
+      },
+      "raw": {
+        "input_token_ids_sha256": "b0e891a7ec512d78744f56d808469a77fe194c86fbe774fa924fbd72438e0dcc",
+        "input_tokens": 24,
+        "output_token_ids_sha256": "b38080c21b4a4be92b16b438d2df5b152ebc96165fcff274fd2be24fbff7b4ca",
+        "output_tokens": 128,
+        "response_utf8_bytes": 592,
+        "response_utf8_sha256": "3c12a12c20d1e36e035b6bd548ea78a6de9c97c61ff213c4ca1b0e90b7a85cb7",
+        "tokens": "24 -> 128"
+      }
+    },
+    "r2r_verified": "2/2 on both chips",
+    "repository_path": "evidence/b5-tier-d/",
+    "signed_bundles": {
+      "l40s_raw": {
+        "bundle": "bundles/b5d-same-model-l40s-raw/",
+        "key_id": "ed25519:3d110b4996e9fa6e",
+        "merkle_root": "efdf43a7c0347aca2be184b08e97030f742848deaa65b5f8f845c3a231340109",
+        "session_id": "fr-same-model-l40s-20261224T224803Z",
+        "signed_request_digest": "9108af3275605e26e6c23f1b432f4d4f8fa6def80da65be23e149ea0aef4841a",
+        "signed_response_digest_receipt_0001": "73a234c259710cce3a0125c1b5513e98ac3270c7a76edde3f8cbee3c0ec693d9",
+        "signed_response_digest_receipt_0002": "73a234c259710cce3a0125c1b5513e98ac3270c7a76edde3f8cbee3c0ec693d9"
+      },
+      "mi300x_chat_template": {
+        "bundle": "bundles/b5d-same-model-mi300x-chat-template/",
+        "key_id": "ed25519:f62c7df81e9a9197",
+        "merkle_root": "d85530bad89bcf47027002e6b88c70735c196c562e12acbc5b1bbd9978b9b493",
+        "session_id": "fr-same-model-mi300x-chat_template-20261224T224621Z",
+        "signed_request_digest": "3f118db68ef8990ccf0056f0e96406134a7fd6a1f1f5b8453ea6d52e65f701d5",
+        "signed_response_digest_receipt_0001": "fc3f6bf08609682b89f28df515bd6fc69b60c3413474244929d248afb0bd47a5",
+        "signed_response_digest_receipt_0002": "fc3f6bf08609682b89f28df515bd6fc69b60c3413474244929d248afb0bd47a5"
+      },
+      "mi300x_raw": {
+        "bundle": "bundles/b5d-same-model-mi300x-raw/",
+        "key_id": "ed25519:414f715a0c40bdc1",
+        "merkle_root": "c7db2017bc0bf6393f30854249c19abbc76ee6e093e82c2fad1207181bd8fef1",
+        "session_id": "fr-same-model-mi300x-raw-20261224T224621Z",
+        "signed_request_digest": "20f93af73040d2ba7fc72abe4e548448cdf2ac7d3c1269fbfee138dbc1c57d43",
+        "signed_response_digest_receipt_0001": "c989c8be5dbd3d99d27a590e14e7de915b39a238ff038939ae86d24326ce620f",
+        "signed_response_digest_receipt_0002": "c989c8be5dbd3d99d27a590e14e7de915b39a238ff038939ae86d24326ce620f"
+      }
+    },
+    "signed_response_digest_note": "Each gateway signs the SHA-256 of the canonical JSON of the response body that its capture harness passed to it. The signed request_digest and response_digest values therefore depend on that harness body schema, and they differ between the L40S and MI300X captures even though the model, input token ids, output token ids and output text are identical. The receipts are published byte-identical to the archive; no signed field was changed. Cross-vendor equality is checked with the comparison_response_digest above, which is computed identically for both sides from the token ids and output text recorded here.",
+    "status": "PASS",
+    "verdict": "BIT-EXACT",
+    "verified_sha256": {
+      "chat_template": {
+        "input_token_ids_sha256": "ea65c848c89be1733e93bd3915027ae8093451d0d5c377d1dee3e058491b7d43",
+        "output_token_ids_sha256": "3a6a20a10c959f6d9800d980a3d8df5c36802b1631cf4eaec1803c51ca78a005",
+        "response_utf8_sha256": "dd24f7034524ceefa89ae23b8c1ed7a721994bfb26a5f5939782a3a8f35c171b"
+      },
+      "raw": {
+        "input_token_ids_sha256": "b0e891a7ec512d78744f56d808469a77fe194c86fbe774fa924fbd72438e0dcc",
+        "output_token_ids_sha256": "b38080c21b4a4be92b16b438d2df5b152ebc96165fcff274fd2be24fbff7b4ca",
+        "response_utf8_sha256": "3c12a12c20d1e36e035b6bd548ea78a6de9c97c61ff213c4ca1b0e90b7a85cb7"
+      }
+    }
+  },
+  "layer2_seeded_fuzzer": {
+    "last_seed": "fa149036f44b6920",
+    "last_utc_hour": "2026-12-24T22Z",
+    "last_wave_attacks": 41,
+    "last_wave_blocked": 41,
+    "last_wave_counts_by_class": {
+      "bit_byte_flips": 6,
+      "canonical_json_edge": 6,
+      "gateway_equivocation_split_view": 4,
+      "key_revocation_rogue_key": 5,
+      "mid_call_abort_rollback": 4,
+      "multi_vector_stacked": 6,
+      "retention_lock_tamper": 4,
+      "sequence_tamper": 6
+    },
+    "last_wave_digest": "11d18efe296c621cd9dfda4763b729838ab84d867a4accd00dc69c32f6faf429",
+    "last_wave_escapes": 0,
+    "last_wave_id": "rb-2026-12-24T22Z-fa149036f44b6920",
+    "seed_derivation": "seed = sha256('idemcore-fr-fuzz-v1:' + utc_hour)[:16]",
+    "snapshot_utc": "2026-12-24T22:52:05Z",
+    "total_escapes": 0,
+    "total_randomized_attacks_blocked": 123,
+    "total_waves": 3
+  },
+  "gpu_replay": {
+    "last_attempt_error_class": "InsufficientInstanceCapacity",
+    "last_attempt_ok": false,
+    "last_attempt_utc": "2026-12-24T21:00:05Z",
+    "last_pass_digest": "e6ee90b35229a0a211b5ef4d8057f05cb6e7b7753fd8c80c9fe1e192229d833b",
+    "last_pass_gpu": "NVIDIA A10G",
+    "last_pass_merkle_root": "0b534961db4182536dc6507cee14347d6e9e1da78d2422ef5c9a80261129bd55",
+    "last_pass_session_id": "fr-live-gpu-20261224T200104Z",
+    "last_pass_utc": "2026-12-24T20:00:05Z",
+    "schedule_utc": "02:00"
+  },
+  "boundary_note": "Inference-layer flight recording complements — and does not replace — policy engines, tool gateways, sandboxing, or access control.",
+  "build_mode": "public-release",
+  "evidence_manifest": "evidence/MANIFEST.md",
+  "synced_from": {
+    "level_c_bundle_bytes": 45812,
+    "level_c_bundle_sha256": "e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874",
+    "level_c_bundle_url": "https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz",
+    "note": "Layer 1, Layer 2 and GPU replay values below are the rolling status snapshot at status_updated_utc. The rolling checks keep running, so later snapshots of the status file can differ.",
+    "status_schema_version": "idemcore-fr-redblue-status/r1",
+    "status_sha256": "e4b240d4a6784471f81e7e17a147786950b9c00ce7143adba9a5a6eb23213d1c",
+    "status_updated_utc": "2026-12-24T22:52:05Z",
+    "status_url": "https://idemcore.net/data/flight-recorder-status.json"
+  },
+  "transparency": {
+    "level_c": "Level-C self-verifiable today: extract the Level-C package and run ./verify.sh.",
+    "overhead_boundary": "No core inference speed benchmarks are reported. Any overhead figure refers only to the optional gateway wrapper, in bytes and call counts.",
+    "receipt_size": "646 bytes is the average size of the signed receipt wrapper per inference call (archived demo, 5 receipts); it is not a timing figure.",
+    "rolling_vs_archived": "Rolling runs are local demo checks on the gateway (local anchor harness, not remote WORM). They are separate from the archived cross-hardware proofs of 2026-12-24.",
+    "third_party_audit": "Independent third-party audit open / not yet certified."
+  },
   "archived_demo_scorecard": {
     "anchor_backend": {
       "anchors_committed": 3,
@@ -492,206 +693,5 @@
       "scope_note": "Gateway/receipt wrapper metadata size and call counts; excludes model compute.",
       "wrapper_calls": 5
     }
-  },
-  "b5_tier_d_same_model": {
-    "anchor_backend_note": "These same-model bundles use the local anchor harness (local-harness-not-remote-worm), not remote retention-locked storage.",
-    "bundle_sha256": {
-      "b5d-same-model-l40s-raw": "1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07",
-      "b5d-same-model-mi300x-chat-template": "ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b",
-      "b5d-same-model-mi300x-raw": "5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54"
-    },
-    "bundle_sha256_definition": "SHA-256 of the bundle's MANIFEST.sha256 file as included in the Level-C package.",
-    "comparison_response_digest": {
-      "chat_template": "959002ba9537c7269b800440ca0d45ca0c5984ecdffe32577d95ce8b9c181b41",
-      "raw": "9cb58f2b917a3abc12e1abdb91d3a469b7f43625aee3819a6ef3fdf9ebcda89b"
-    },
-    "decoding": {
-      "max_tokens": 128,
-      "seed": 42,
-      "temperature": 0.0,
-      "top_p": 1.0
-    },
-    "hardware_pair": "AWS NVIDIA L40S <-> AMD MI300X",
-    "l40s_chat_template_note": "The L40S chat_template run (2 identical repeats) is recorded in the archived capture outputs; the L40S signed Level-C bundle covers the raw mode. The MI300X side has one signed Level-C bundle per mode.",
-    "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
-    "modes": {
-      "chat_template": {
-        "input_token_ids_sha256": "ea65c848c89be1733e93bd3915027ae8093451d0d5c377d1dee3e058491b7d43",
-        "input_tokens": 33,
-        "output_token_ids_sha256": "3a6a20a10c959f6d9800d980a3d8df5c36802b1631cf4eaec1803c51ca78a005",
-        "output_tokens": 128,
-        "response_utf8_bytes": 616,
-        "response_utf8_sha256": "dd24f7034524ceefa89ae23b8c1ed7a721994bfb26a5f5939782a3a8f35c171b",
-        "tokens": "33 -> 128"
-      },
-      "raw": {
-        "input_token_ids_sha256": "b0e891a7ec512d78744f56d808469a77fe194c86fbe774fa924fbd72438e0dcc",
-        "input_tokens": 24,
-        "output_token_ids_sha256": "b38080c21b4a4be92b16b438d2df5b152ebc96165fcff274fd2be24fbff7b4ca",
-        "output_tokens": 128,
-        "response_utf8_bytes": 592,
-        "response_utf8_sha256": "3c12a12c20d1e36e035b6bd548ea78a6de9c97c61ff213c4ca1b0e90b7a85cb7",
-        "tokens": "24 -> 128"
-      }
-    },
-    "r2r_verified": "2/2 on both chips",
-    "repository_path": "evidence/b5-tier-d/",
-    "signed_bundles": {
-      "l40s_raw": {
-        "bundle": "bundles/b5d-same-model-l40s-raw/",
-        "key_id": "ed25519:3d110b4996e9fa6e",
-        "merkle_root": "efdf43a7c0347aca2be184b08e97030f742848deaa65b5f8f845c3a231340109",
-        "session_id": "fr-same-model-l40s-20261224T224803Z",
-        "signed_request_digest": "9108af3275605e26e6c23f1b432f4d4f8fa6def80da65be23e149ea0aef4841a",
-        "signed_response_digest_receipt_0001": "73a234c259710cce3a0125c1b5513e98ac3270c7a76edde3f8cbee3c0ec693d9",
-        "signed_response_digest_receipt_0002": "73a234c259710cce3a0125c1b5513e98ac3270c7a76edde3f8cbee3c0ec693d9"
-      },
-      "mi300x_chat_template": {
-        "bundle": "bundles/b5d-same-model-mi300x-chat-template/",
-        "key_id": "ed25519:f62c7df81e9a9197",
-        "merkle_root": "d85530bad89bcf47027002e6b88c70735c196c562e12acbc5b1bbd9978b9b493",
-        "session_id": "fr-same-model-mi300x-chat_template-20261224T224621Z",
-        "signed_request_digest": "3f118db68ef8990ccf0056f0e96406134a7fd6a1f1f5b8453ea6d52e65f701d5",
-        "signed_response_digest_receipt_0001": "fc3f6bf08609682b89f28df515bd6fc69b60c3413474244929d248afb0bd47a5",
-        "signed_response_digest_receipt_0002": "fc3f6bf08609682b89f28df515bd6fc69b60c3413474244929d248afb0bd47a5"
-      },
-      "mi300x_raw": {
-        "bundle": "bundles/b5d-same-model-mi300x-raw/",
-        "key_id": "ed25519:414f715a0c40bdc1",
-        "merkle_root": "c7db2017bc0bf6393f30854249c19abbc76ee6e093e82c2fad1207181bd8fef1",
-        "session_id": "fr-same-model-mi300x-raw-20261224T224621Z",
-        "signed_request_digest": "20f93af73040d2ba7fc72abe4e548448cdf2ac7d3c1269fbfee138dbc1c57d43",
-        "signed_response_digest_receipt_0001": "c989c8be5dbd3d99d27a590e14e7de915b39a238ff038939ae86d24326ce620f",
-        "signed_response_digest_receipt_0002": "c989c8be5dbd3d99d27a590e14e7de915b39a238ff038939ae86d24326ce620f"
-      }
-    },
-    "signed_response_digest_note": "Each gateway signs the SHA-256 of the canonical JSON of the response body that its capture harness passed to it. The signed request_digest and response_digest values therefore depend on that harness body schema, and they differ between the L40S and MI300X captures even though the model, input token ids, output token ids and output text are identical. The receipts are published byte-identical to the archive; no signed field was changed. Cross-vendor equality is checked with the comparison_response_digest above, which is computed identically for both sides from the token ids and output text recorded here.",
-    "status": "PASS",
-    "verdict": "BIT-EXACT",
-    "verified_sha256": {
-      "chat_template": {
-        "input_token_ids_sha256": "ea65c848c89be1733e93bd3915027ae8093451d0d5c377d1dee3e058491b7d43",
-        "output_token_ids_sha256": "3a6a20a10c959f6d9800d980a3d8df5c36802b1631cf4eaec1803c51ca78a005",
-        "response_utf8_sha256": "dd24f7034524ceefa89ae23b8c1ed7a721994bfb26a5f5939782a3a8f35c171b"
-      },
-      "raw": {
-        "input_token_ids_sha256": "b0e891a7ec512d78744f56d808469a77fe194c86fbe774fa924fbd72438e0dcc",
-        "output_token_ids_sha256": "b38080c21b4a4be92b16b438d2df5b152ebc96165fcff274fd2be24fbff7b4ca",
-        "response_utf8_sha256": "3c12a12c20d1e36e035b6bd548ea78a6de9c97c61ff213c4ca1b0e90b7a85cb7"
-      }
-    }
-  },
-  "boundary_note": "Inference-layer flight recording complements — and does not replace — policy engines, tool gateways, sandboxing, or access control.",
-  "build_mode": "public-release",
-  "evidence_manifest": "evidence/MANIFEST.md",
-  "gpu_replay": {
-    "last_attempt_error_class": "InsufficientInstanceCapacity",
-    "last_attempt_ok": false,
-    "last_attempt_utc": "2026-12-24T21:00:05Z",
-    "last_pass_digest": "e6ee90b35229a0a211b5ef4d8057f05cb6e7b7753fd8c80c9fe1e192229d833b",
-    "last_pass_gpu": "NVIDIA A10G",
-    "last_pass_merkle_root": "0b534961db4182536dc6507cee14347d6e9e1da78d2422ef5c9a80261129bd55",
-    "last_pass_session_id": "fr-live-gpu-20261224T200104Z",
-    "last_pass_utc": "2026-12-24T20:00:05Z",
-    "schedule_utc": "02:00"
-  },
-  "layer1_fixed_regression": {
-    "anchor_backend": "local",
-    "b5_source_session_id": "fr-live-gpu-20261224T200104Z",
-    "fail": 0,
-    "failed_scenarios": [],
-    "pass": 16,
-    "pending": 0,
-    "pending_scenarios": [],
-    "proof_class": "local_demo_rolling",
-    "r10_split_view": {
-      "cases": 6,
-      "cases_passed": 6,
-      "failed_cases": [],
-      "status": "PASS"
-    },
-    "r8": {
-      "demo_gateway": "local anchor backend, zero S3 credentials",
-      "evidence": "evidence/r8-object-lock-probe/r8-probe-evidence-r0.json",
-      "mode": "isolated-s3-object-lock-compliance-1d",
-      "object_lock_mode": "COMPLIANCE",
-      "payload_sha256": "f9bb8f4d47f0f1408723cef095f4ea3cfa903070e5f510b54ffaa4d41d6cc391",
-      "retain_until_date": "2026-12-26T01:16:59Z",
-      "s3_rejection": "AccessDenied: Access Denied because object protected by object lock.",
-      "status": "PASS",
-      "verified_utc": "2026-12-25T00:17:22Z"
-    },
-    "r8_note": "R8 (attempted deletion of a remote retention-locked audit root): PASS, verified on 2026-12-25 by an isolated dedicated AWS S3 Object Lock probe (us-east-1, COMPLIANCE, 1 day, Block Public Access 4/4, Versioning Enabled, SSE-S3 AES256). AWS S3 Object Lock COMPLIANCE mode itself rejected deletion of the locked object version, with and without --bypass-governance-retention, and rejected retention shortening and the downgrade to GOVERNANCE (AccessDenied: Access Denied because object protected by object lock.). The demo gateway still runs with the local anchor backend and holds zero S3 credentials. Evidence: evidence/r8-object-lock-probe/r8-probe-evidence-r0.json. The archived 2026-12-24 retention-lock delete rejection (code 10069) is recorded separately in archived_demo_scorecard.",
-    "r9_key_revocation": {
-      "cases": 9,
-      "cases_passed": 9,
-      "failed_cases": [],
-      "status": "PASS"
-    },
-    "scenario_status": {
-      "B1": "PASS",
-      "B2": "PASS",
-      "B3": "PASS",
-      "B4": "PASS",
-      "B5": "PASS",
-      "B6": "PASS",
-      "R1": "PASS",
-      "R10": "PASS",
-      "R2": "PASS",
-      "R3": "PASS",
-      "R4": "PASS",
-      "R5": "PASS",
-      "R6": "PASS",
-      "R7": "PASS",
-      "R8": "PASS",
-      "R9": "PASS"
-    },
-    "scenario_status_note": "Per-scenario status: every scenario is PASS; pending_scenarios and failed_scenarios are empty.",
-    "scope": "Fixed regression gate on the rolling gateway harness (local anchor harness).",
-    "summary": "16 PASS / 0 FAIL / 0 PENDING out of 16 scenarios",
-    "total": 16
-  },
-  "layer2_seeded_fuzzer": {
-    "last_seed": "fa149036f44b6920",
-    "last_utc_hour": "2026-12-24T22Z",
-    "last_wave_attacks": 41,
-    "last_wave_blocked": 41,
-    "last_wave_counts_by_class": {
-      "bit_byte_flips": 6,
-      "canonical_json_edge": 6,
-      "gateway_equivocation_split_view": 4,
-      "key_revocation_rogue_key": 5,
-      "mid_call_abort_rollback": 4,
-      "multi_vector_stacked": 6,
-      "retention_lock_tamper": 4,
-      "sequence_tamper": 6
-    },
-    "last_wave_digest": "11d18efe296c621cd9dfda4763b729838ab84d867a4accd00dc69c32f6faf429",
-    "last_wave_escapes": 0,
-    "last_wave_id": "rb-2026-12-24T22Z-fa149036f44b6920",
-    "seed_derivation": "seed = sha256('idemcore-fr-fuzz-v1:' + utc_hour)[:16]",
-    "snapshot_utc": "2026-12-24T22:52:05Z",
-    "total_escapes": 0,
-    "total_randomized_attacks_blocked": 123,
-    "total_waves": 3
-  },
-  "release": "v0.2.0",
-  "schema_version": "idemcore-flight-recorder-scorecard/v2",
-  "synced_from": {
-    "level_c_bundle_bytes": 45812,
-    "level_c_bundle_sha256": "e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874",
-    "level_c_bundle_url": "https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz",
-    "note": "Layer 1, Layer 2 and GPU replay values below are the rolling status snapshot at status_updated_utc. The rolling checks keep running, so later snapshots of the status file can differ.",
-    "status_schema_version": "idemcore-fr-redblue-status/r1",
-    "status_sha256": "e4b240d4a6784471f81e7e17a147786950b9c00ce7143adba9a5a6eb23213d1c",
-    "status_updated_utc": "2026-12-24T22:52:05Z",
-    "status_url": "https://idemcore.net/data/flight-recorder-status.json"
-  },
-  "transparency": {
-    "level_c": "Level-C self-verifiable today: extract the Level-C package and run ./verify.sh.",
-    "overhead_boundary": "No core inference speed benchmarks are reported. Any overhead figure refers only to the optional gateway wrapper, in bytes and call counts.",
-    "receipt_size": "646 bytes is the average size of the signed receipt wrapper per inference call (archived demo, 5 receipts); it is not a timing figure.",
-    "rolling_vs_archived": "Rolling runs are local demo checks on the gateway (local anchor harness, not remote WORM). They are separate from the archived cross-hardware proofs of 2026-12-24.",
-    "third_party_audit": "Independent third-party audit open / not yet certified."
   }
 }

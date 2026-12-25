@@ -157,5 +157,49 @@ def build_scorecard(suite_result: dict[str, Any]) -> dict[str, Any]:
 def write_scorecard(scorecard: dict[str, Any], path: str | Path) -> Path:
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(scorecard, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(dumps_scorecard(scorecard), encoding="utf-8")
     return out
+
+
+# Top-level key order of the rolling scorecard_latest.json (schema v2): the current results come
+# before the archived demo scorecard (14/14) is written last, so a reader sees the current
+# release before the historical archive. Plain alphabetical sorting would put
+# "archived_demo_scorecard" on line 2.
+ROLLING_SCORECARD_PRIMARY_KEYS = (
+    "release",
+    "schema_version",
+    "layer1_fixed_regression",
+    "b5_tier_d_same_model",
+    "layer2_seeded_fuzzer",
+    "gpu_replay",
+)
+ROLLING_SCORECARD_LAST_KEYS = ("archived_demo_scorecard",)
+
+
+def _sort_nested(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _sort_nested(value[k]) for k in sorted(value)}
+    if isinstance(value, list):
+        return [_sort_nested(v) for v in value]
+    return value
+
+
+def is_rolling_scorecard(scorecard: Any) -> bool:
+    return isinstance(scorecard, dict) and "archived_demo_scorecard" in scorecard and "release" in scorecard
+
+
+def order_rolling_scorecard(scorecard: dict[str, Any]) -> dict[str, Any]:
+    """Return the rolling scorecard with primary current keys at the top and the archive last.
+
+    Nested objects keep alphabetical key order, so the top-level order is the change.
+    """
+    primary = [k for k in ROLLING_SCORECARD_PRIMARY_KEYS if k in scorecard]
+    last = [k for k in ROLLING_SCORECARD_LAST_KEYS if k in scorecard]
+    middle = sorted(k for k in scorecard if k not in primary and k not in last)
+    return {k: _sort_nested(scorecard[k]) for k in primary + middle + last}
+
+
+def dumps_scorecard(scorecard: dict[str, Any]) -> str:
+    if is_rolling_scorecard(scorecard):
+        return json.dumps(order_rolling_scorecard(scorecard), indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(scorecard, indent=2, sort_keys=True, ensure_ascii=False) + "\n"

@@ -24,6 +24,7 @@ from typing import Any
 
 import httpx
 
+from .scorecard import dumps_scorecard
 from .anchor import AnchorWriter, LocalImmutableHarnessWriter, R2LockAnchorWriter
 from .bundle import export_auditor_bundle
 from .crypto import SignerKey, sha256_canonical
@@ -192,7 +193,7 @@ def run_live_hardware_replay(
             "blocked": sum(1 for s in sc.get("scenarios", []) if s["status"] == "BLOCKED"),
             "unrun": sum(1 for s in sc.get("scenarios", []) if s["status"] == "UNRUN"),
         }
-        Path(scorecard_path).write_text(json.dumps(sc, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        Path(scorecard_path).write_text(dumps_scorecard(sc), encoding="utf-8")
 
     return live_summary
 
