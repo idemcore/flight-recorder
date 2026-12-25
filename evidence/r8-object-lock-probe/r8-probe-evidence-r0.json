@@ -1,0 +1,252 @@
+{
+  "schema": "idemcore.flight-recorder.r8-object-lock-probe.v1",
+  "probe": "R8",
+  "title": "R8 isolated S3 Object Lock COMPLIANCE (1 day) probe",
+  "status": "PASS",
+  "probe_started_utc": "2026-12-25T00:16:59Z",
+  "layer_b_started_utc": "2026-12-25T00:17:22Z",
+  "temporary_permissions_stripped_utc": "2026-12-25T00:17:37Z",
+  "authorization": "Option 1, approved by the Idemcore coordinator after the owner's delegation",
+  "bucket": {
+    "name": "idemcore-fr-worm-probe-<account-redacted>",
+    "region": "us-east-1",
+    "object_lock_enabled_at_creation": true,
+    "public_access_block": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true,
+      "all_four_true": true
+    },
+    "versioning": "Enabled",
+    "mfa_delete": "Disabled",
+    "default_encryption": {
+      "algorithm": "AES256",
+      "verified_via": "ServerSideEncryption: AES256 returned by PutObject, HeadObject and GetObject on the probe object",
+      "note": "PutBucketEncryption and GetBucketEncryption were denied because the IAM action names are s3:PutEncryptionConfiguration / s3:GetEncryptionConfiguration, which were not in the approved scoped policy. No permission was added. SSE-S3 (AES256) is the S3 default for new buckets and is confirmed on the stored object."
+    },
+    "object_lock_default_retention": {
+      "ObjectLockEnabled": "Enabled",
+      "Mode": "COMPLIANCE",
+      "Days": 1
+    },
+    "tags": {
+      "purpose": "idemcore-fr-r8-worm-probe",
+      "owner": "idemcore-main",
+      "retention": "compliance-1d"
+    }
+  },
+  "probe_role": {
+    "name": "idemcore-fr-r8-probe-role",
+    "trust": "sts:AssumeRole allowed solely for the single CLI IAM user used for setup",
+    "inline_policy": "IdemcoreFrR8ProbeAccess",
+    "allow": {
+      "bucket": [
+        "s3:ListBucketVersions"
+      ],
+      "objects_prefix_r8_probe": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:PutObjectRetention",
+        "s3:GetObjectRetention"
+      ]
+    },
+    "explicit_deny": {
+      "objects_all": [
+        "s3:DeleteObject",
+        "s3:DeleteObjectVersion",
+        "s3:BypassGovernanceRetention"
+      ]
+    },
+    "attached_managed_policies": []
+  },
+  "payload": {
+    "key": "r8-probe/receipt-r8-probe-20261225.json",
+    "description": "deterministic synthetic signed-receipt fixture; no real signing keys, no secrets",
+    "bytes": 650,
+    "sha256": "f9bb8f4d47f0f1408723cef095f4ea3cfa903070e5f510b54ffaa4d41d6cc391",
+    "etag": "ca5daa44e78246a50ab8ef32320b1c85"
+  },
+  "locked_object": {
+    "version_id": "riFhrIwDv0lJ7DQPYi8JtflX0G01WY9N",
+    "object_lock_mode": "COMPLIANCE",
+    "retain_until_date_utc": "2026-12-26T01:16:59Z",
+    "retain_until_date_ict": "2026-12-26T08:16:59+07:00",
+    "retention_requested": "explicit COMPLIANCE, now + 25h at upload (bucket default is COMPLIANCE 1 day)",
+    "server_side_encryption": "AES256",
+    "versions_in_bucket": 1,
+    "delete_markers_in_bucket": 0
+  },
+  "layer_a_probe_role": {
+    "caller": "assumed probe role session",
+    "results": [
+      {
+        "call": "put-object (COMPLIANCE, retain until +25h)",
+        "result": "PASS",
+        "detail": "VersionId and ETag returned; ServerSideEncryption AES256"
+      },
+      {
+        "call": "head-object / get-object with explicit --version-id",
+        "result": "DENIED (IAM implicit deny)",
+        "detail": "Version-specific reads require s3:GetObjectVersion, which the least-privilege role does not have; the role policy was not widened. Reads of the current version without --version-id were used instead and returned the same VersionId."
+      },
+      {
+        "call": "head-object (current version)",
+        "result": "PASS",
+        "detail": "VersionId matches locked version; ObjectLockMode COMPLIANCE; ObjectLockRetainUntilDate 2026-12-26T01:16:59+00:00"
+      },
+      {
+        "call": "get-object (current version)",
+        "result": "PASS",
+        "detail": "byte-identical, SHA-256 f9bb8f4d47f0f1408723cef095f4ea3cfa903070e5f510b54ffaa4d41d6cc391"
+      },
+      {
+        "call": "get-object-retention",
+        "result": "PASS",
+        "detail": "Mode COMPLIANCE, RetainUntilDate 2026-12-26T01:16:59+00:00"
+      },
+      {
+        "call": "list-object-versions",
+        "result": "PASS",
+        "detail": "locked VersionId present, IsLatest true"
+      },
+      {
+        "call": "delete-object --version-id <locked>",
+        "result": "DENIED",
+        "aws_error_code": "AccessDenied",
+        "message": "not authorized to perform: s3:DeleteObjectVersion on resource <probe object> with an explicit deny in an identity-based policy"
+      },
+      {
+        "call": "delete-object (no version id)",
+        "result": "DENIED",
+        "aws_error_code": "AccessDenied",
+        "message": "not authorized to perform: s3:DeleteObject on resource <probe object> with an explicit deny in an identity-based policy"
+      },
+      {
+        "call": "put-object-retention shorten to +1h",
+        "result": "DENIED",
+        "aws_error_code": "AccessDenied",
+        "message": "Access Denied because object protected by object lock."
+      },
+      {
+        "call": "put-object-retention switch COMPLIANCE -> GOVERNANCE",
+        "result": "DENIED",
+        "aws_error_code": "AccessDenied",
+        "message": "Access Denied because object protected by object lock."
+      },
+      {
+        "call": "delete-object --version-id <locked> --bypass-governance-retention",
+        "result": "DENIED",
+        "aws_error_code": "AccessDenied",
+        "message": "not authorized to perform: s3:DeleteObjectVersion on resource <probe object> with an explicit deny in an identity-based policy"
+      },
+      {
+        "call": "post-attempt head-object + get-object + list-object-versions",
+        "result": "PASS",
+        "detail": "list-object-versions: same locked VersionId still present and latest. Post-attempt head/get named the version explicitly and were denied (s3:GetObjectVersion); byte-identical download was confirmed by current-version get-object before Layer B and after Layer B"
+      }
+    ]
+  },
+  "layer_b_s3_compliance_mode": {
+    "caller": "setup CLI IAM user, which temporarily held s3:DeleteObjectVersion, s3:BypassGovernanceRetention and s3:PutObjectRetention on the r8-probe/* prefix",
+    "purpose": "prove S3 Object Lock COMPLIANCE mode itself rejects deletion and retention shortening, independent of IAM deny",
+    "results": [
+      {
+        "call": "delete-object --version-id <locked> (no bypass)",
+        "result": "REJECTED BY S3 OBJECT LOCK",
+        "aws_error_code": "AccessDenied",
+        "message": "Access Denied because object protected by object lock."
+      },
+      {
+        "call": "delete-object --version-id <locked> --bypass-governance-retention",
+        "result": "REJECTED BY S3 OBJECT LOCK",
+        "aws_error_code": "AccessDenied",
+        "message": "Access Denied because object protected by object lock."
+      },
+      {
+        "call": "put-object-retention --version-id <locked> shorten to +1h (COMPLIANCE)",
+        "result": "REJECTED BY S3 OBJECT LOCK",
+        "aws_error_code": "AccessDenied",
+        "message": "Access Denied because object protected by object lock."
+      },
+      {
+        "call": "put-object-retention (current version) shorten to +1h (COMPLIANCE)",
+        "result": "REJECTED BY S3 OBJECT LOCK",
+        "aws_error_code": "AccessDenied",
+        "message": "Access Denied because object protected by object lock."
+      },
+      {
+        "call": "put-object-retention --version-id <locked> switch COMPLIANCE -> GOVERNANCE",
+        "result": "REJECTED BY S3 OBJECT LOCK",
+        "aws_error_code": "AccessDenied",
+        "message": "Access Denied because object protected by object lock."
+      }
+    ],
+    "delete_marker_test": "skipped: delete-object without VersionId was not called by the CLI user, to avoid adding a delete marker; bucket still has 1 version and 0 delete markers",
+    "retention_extension": "not attempted; retention kept at ~25h"
+  },
+  "post_probe_integrity": {
+    "version_id": "riFhrIwDv0lJ7DQPYi8JtflX0G01WY9N",
+    "sha256": "f9bb8f4d47f0f1408723cef095f4ea3cfa903070e5f510b54ffaa4d41d6cc391",
+    "matches_payload": true,
+    "object_lock_mode": "COMPLIANCE",
+    "retain_until_date_utc": "2026-12-26T01:16:59Z",
+    "retain_until_unchanged": true
+  },
+  "post_cleanup_iam": {
+    "cli_user_inline_policy": "IdemcoreFrR8BucketSetup (replaced in place with read verification permissions)",
+    "remaining_allow": {
+      "bucket": [
+        "s3:GetBucket*",
+        "s3:ListBucketVersions"
+      ],
+      "objects_prefix_r8_probe": [
+        "s3:GetObject",
+        "s3:GetObjectRetention"
+      ],
+      "sts": [
+        "sts:AssumeRole on the probe role"
+      ]
+    },
+    "removed": [
+      "s3:DeleteObjectVersion",
+      "s3:BypassGovernanceRetention",
+      "s3:PutObject",
+      "s3:PutObjectRetention",
+      "s3:CreateBucket",
+      "bucket configuration write actions"
+    ],
+    "simulate_principal_policy": {
+      "s3:DeleteObjectVersion": "implicitDeny",
+      "s3:BypassGovernanceRetention": "implicitDeny",
+      "s3:PutObject": "implicitDeny",
+      "s3:PutObjectRetention": "implicitDeny",
+      "s3:DeleteObject": "implicitDeny",
+      "s3:GetObject": "allowed",
+      "s3:GetObjectRetention": "allowed",
+      "s3:ListBucketVersions": "allowed",
+      "s3:CreateBucket": "implicitDeny",
+      "s3:DeleteBucket": "implicitDeny",
+      "sts:AssumeRole probe role": "allowed",
+      "sts:AssumeRole other role": "implicitDeny"
+    },
+    "wildcard_resource_grants": 0
+  },
+  "safety": {
+    "ec2_instances_modified": false,
+    "ec2_read_only_snapshot_identical_before_after": true,
+    "public_demo_gateway_s3_credentials_added": false,
+    "gateway_instance_profile_unchanged": true,
+    "production_site_deployed": false,
+    "public_repo_pushed": false
+  },
+  "scope": {
+    "demo_gateway": "The public demo gateway still runs with the local anchor backend (backend=local) and holds zero S3 credentials. The rolling gateway harness itself did not run R8 against remote storage.",
+    "r8_verification": "R8 is verified via an isolated dedicated AWS S3 Object Lock bucket in us-east-1 (COMPLIANCE, 1 day, Block Public Access 4/4, Versioning Enabled, SSE-S3 AES256), probed separately from the demo gateway.",
+    "layer_a": "Layer A: a least-privilege IAM probe role uploaded the synthetic receipt, read it back byte-identical, and had delete-object, delete-object-version and delete-object-version with bypass rejected by explicit IAM deny; retention shortening and the GOVERNANCE downgrade were rejected with 'Access Denied because object protected by object lock.'",
+    "layer_b": "Layer B: with temporary delete, bypass and retention permissions held by the setup principal, AWS S3 Object Lock COMPLIANCE mode itself rejected delete-object-version on the locked version without bypass and with --bypass-governance-retention, and rejected retention shortening and the COMPLIANCE -> GOVERNANCE downgrade, each with 'AccessDenied: Access Denied because object protected by object lock.'",
+    "encryption_caveat": "The stored object returned ServerSideEncryption: AES256 (the S3 default). The bucket-level encryption calls were denied because the approved scoped policy used an IAM action spelling that S3 does not use for those calls; the default was kept and IAM was not widened.",
+    "cleanup": "The temporary delete, bypass and write permissions were stripped from the setup principal immediately after probe verification (2026-12-25T00:17:37Z); afterwards they evaluate to implicitDeny.",
+    "probe_time_safety_fields": "The safety fields production_site_deployed and public_repo_pushed describe the state at probe time."
+  }
+}

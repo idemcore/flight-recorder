@@ -600,11 +600,9 @@
     "b5_source_session_id": "fr-live-gpu-20261224T200104Z",
     "fail": 0,
     "failed_scenarios": [],
-    "pass": 15,
-    "pending": 1,
-    "pending_scenarios": [
-      "R8"
-    ],
+    "pass": 16,
+    "pending": 0,
+    "pending_scenarios": [],
     "proof_class": "local_demo_rolling",
     "r10_split_view": {
       "cases": 6,
@@ -612,7 +610,18 @@
       "failed_cases": [],
       "status": "PASS"
     },
-    "r8_note": "R8 (attempted deletion of a remote retention-locked audit root) is intentionally PENDING: the demo gateway runs with the local anchor backend and holds no remote credential. The archived 2026-12-24 retention-lock delete rejection (code 10069) is recorded separately in archived_demo_scorecard.",
+    "r8": {
+      "demo_gateway": "local anchor backend, zero S3 credentials",
+      "evidence": "evidence/r8-object-lock-probe/r8-probe-evidence-r0.json",
+      "mode": "isolated-s3-object-lock-compliance-1d",
+      "object_lock_mode": "COMPLIANCE",
+      "payload_sha256": "f9bb8f4d47f0f1408723cef095f4ea3cfa903070e5f510b54ffaa4d41d6cc391",
+      "retain_until_date": "2026-12-26T01:16:59Z",
+      "s3_rejection": "AccessDenied: Access Denied because object protected by object lock.",
+      "status": "PASS",
+      "verified_utc": "2026-12-25T00:17:22Z"
+    },
+    "r8_note": "R8 (attempted deletion of a remote retention-locked audit root): PASS, verified on 2026-12-25 by an isolated dedicated AWS S3 Object Lock probe (us-east-1, COMPLIANCE, 1 day, Block Public Access 4/4, Versioning Enabled, SSE-S3 AES256). AWS S3 Object Lock COMPLIANCE mode itself rejected deletion of the locked object version, with and without --bypass-governance-retention, and rejected retention shortening and the downgrade to GOVERNANCE (AccessDenied: Access Denied because object protected by object lock.). The demo gateway still runs with the local anchor backend and holds zero S3 credentials. Evidence: evidence/r8-object-lock-probe/r8-probe-evidence-r0.json. The archived 2026-12-24 retention-lock delete rejection (code 10069) is recorded separately in archived_demo_scorecard.",
     "r9_key_revocation": {
       "cases": 9,
       "cases_passed": 9,
@@ -634,12 +643,12 @@
       "R5": "PASS",
       "R6": "PASS",
       "R7": "PASS",
-      "R8": "PENDING",
+      "R8": "PASS",
       "R9": "PASS"
     },
-    "scenario_status_note": "Per-scenario status derived from the published totals: every scenario is PASS except the listed pending_scenarios and failed_scenarios.",
+    "scenario_status_note": "Per-scenario status: every scenario is PASS; pending_scenarios and failed_scenarios are empty.",
     "scope": "Fixed regression gate on the rolling gateway harness (local anchor harness).",
-    "summary": "15 PASS / 0 FAIL / 1 PENDING (R8) out of 16 scenarios",
+    "summary": "16 PASS / 0 FAIL / 0 PENDING out of 16 scenarios",
     "total": 16
   },
   "layer2_seeded_fuzzer": {

@@ -32,7 +32,7 @@ A PASS in this repository is an Idemcore test or replay result. It is not a thir
 
 | Level | Status | What it covers |
 |---|---|---|
-| (a) Internal reproducible test PASS | PASS, with R8 PENDING | The fixed regression gate on the rolling gateway harness: 15/16 PASS, 0 FAIL, 1 PENDING (R8). R9 (signing-key revocation) passes 9/9 cases and R10 (gateway split-view equivocation) passes 6/6 cases. R8, the remote retention-lock delete probe, is intentionally PENDING because the gateway holds no remote credential. The same harness runs an hourly CPU Red/Blue check with an 8-class seeded fuzzer. |
+| (a) Internal reproducible test PASS | PASS, 16/16 | The fixed regression gate on the rolling gateway harness: 16/16 PASS, 0 FAIL, 0 PENDING. R9 (signing-key revocation) passes 9/9 cases and R10 (gateway split-view equivocation) passes 6/6 cases. R8, the remote retention-lock delete probe, is PASS · S3 Object Lock COMPLIANCE 1d, verified by an isolated dedicated AWS S3 Object Lock probe; the demo gateway still runs with the `local` anchor backend and holds no remote credential. The same harness runs an hourly CPU Red/Blue check with an 8-class seeded fuzzer. |
 | (b) Cross-hardware independent replay PASS | PASS | NVIDIA <-> AMD: the archived cross-hardware proofs of 2026-12-24 (see "B5 Evidence Tiers" and "Symmetric Cross-Hardware Verification" below), plus B5 Tier (d), the same-model `NousResearch/Meta-Llama-3.1-8B-Instruct` run on AWS NVIDIA L40S <-> AMD MI300X, PASS · BIT-EXACT (128/128 tokens on both `raw` and `chat_template`). |
 | (c) External third-party audit | Open / not yet certified | Self-verifiable today via Level-C bundle; independent third-party audit open / not yet certified. |
 
@@ -43,7 +43,7 @@ A PASS in this repository is an Idemcore test or replay result. It is not a thir
 
 ## Rolling Gateway Checks vs Archived Cross-Hardware Proofs
 
-This public repository and the downloadable Level-C bundle contain the archived evidence of 2026-12-24: the B5 live AWS A10G replay and the symmetric cross-hardware verification (AWS NVIDIA A10G <-> AMD MI300X), which anyone can check offline with `./verify.sh`. The rolling checks (hourly CPU Red/Blue + 8-class seeded fuzzer, the 16-scenario Layer 1 gate including R9 key revocation and R10 split-view equivocation, and the daily GPU replay) run on a gateway harness that is not part of this public repository yet. Those rolling runs are `local` demo checks on the gateway: they use the `local` anchor harness, not remote WORM storage, and they are strictly separate from the archived cross-hardware proofs of 2026-12-24. The same-model `B5 Tier (d)` evidence is included under `evidence/b5-tier-d/` and in the Level-C bundle.
+This public repository and the downloadable Level-C bundle contain the archived evidence of 2026-12-24: the B5 live AWS A10G replay and the symmetric cross-hardware verification (AWS NVIDIA A10G <-> AMD MI300X), which anyone can check offline with `./verify.sh`. The rolling checks (hourly CPU Red/Blue + 8-class seeded fuzzer, the 16-scenario Layer 1 gate including R9 key revocation and R10 split-view equivocation, and the daily GPU replay) run on the gateway harness, whose scripts are included in this repository under `scripts/` (`hourly_red_blue_fuzz.py`, `hourly_gpu_replay.py` and `systemd/`). Those rolling runs are `local` demo checks on the gateway: they use the `local` anchor harness, not remote WORM storage, and they are strictly separate from the archived cross-hardware proofs of 2026-12-24. The same-model `B5 Tier (d)` evidence is included under `evidence/b5-tier-d/` and in the Level-C bundle.
 
 ## B5 Tier (d): same-model cross-vendor — PASS · BIT-EXACT
 
@@ -79,7 +79,7 @@ The verifier in `src/idemcore_flight_recorder/` applies these checks:
 
 `scorecard_latest.json` is synced with the published rolling status (https://idemcore.net/data/flight-recorder-status.json, snapshot 2026-12-24 22:52:05 UTC / 2026-12-25 05:52 ICT, SHA-256 `e4b240d4a6784471f81e7e17a147786950b9c00ce7143adba9a5a6eb23213d1c`):
 
-- Layer 1 fixed regression: 15 PASS / 0 FAIL / 1 PENDING (R8) out of 16 scenarios. R9 (signing-key revocation) 9/9 cases PASS; R10 (gateway split-view equivocation) 6/6 cases PASS. R8 is intentionally PENDING because the demo gateway runs with the `local` anchor backend and holds no remote credential.
+- Layer 1 fixed regression: 16 PASS / 0 FAIL / 0 PENDING out of 16 scenarios. R9 (signing-key revocation) 9/9 cases PASS; R10 (gateway split-view equivocation) 6/6 cases PASS. R8 is PASS · S3 Object Lock COMPLIANCE 1d: on 2026-12-25 an isolated dedicated AWS S3 Object Lock probe (us-east-1, COMPLIANCE, 1 day) showed AWS S3 Object Lock COMPLIANCE mode itself rejecting deletion of the locked object version, with and without bypass, and rejecting retention shortening (AccessDenied: Access Denied because object protected by object lock.). The demo gateway still runs with the `local` anchor backend and holds no remote credential. Evidence: `evidence/r8-object-lock-probe/r8-probe-evidence-r0.json`.
 - Layer 2 seeded fuzzer, latest wave `rb-2026-12-24T22Z-fa149036f44b6920` (2026-12-24T22Z): 41/41 blocked, 0 escapes. Cumulative: 123 randomized attacks blocked, 0 escapes, 3 waves.
 - B5 Tier (d) same-model cross-vendor: PASS · BIT-EXACT (AWS NVIDIA L40S <-> AMD MI300X).
 - The previous `scorecard_latest.json` was the archived demo scorecard of session `fr-demo-20261224T035222Z` (14/14 scenarios). It is kept unchanged inside the new file under `archived_demo_scorecard`.
@@ -163,7 +163,7 @@ Archived demo: Red/Blue demo suites of 2026-12-24, anchored to retention-locked 
 
 ### Live regression
 
-Live regression: archived live GPU replay on AWS NVIDIA A10G. The rolling Layer 1 regression gate (R1-R10) and the Layer 2 seeded fuzzer run on the gateway harness and publish their status at https://idemcore.net/data/flight-recorder-status.json; they do not produce a Level-C bundle in this package. Their latest synced values are in `scorecard_latest.json`.
+Live regression: archived live GPU replay on AWS NVIDIA A10G. The rolling Layer 1 regression gate (R1-R10) and the Layer 2 seeded fuzzer run on the gateway harness and publish their status at https://idemcore.net/data/flight-recorder-status.json; they do not produce a Level-C bundle in this package. Their latest synced values are in `scorecard_latest.json`. R8 is also recorded separately in `evidence/r8-object-lock-probe/` (isolated S3 Object Lock COMPLIANCE 1 day probe, PASS; see the R8 section of `evidence/MANIFEST.md`).
 
 | Evidence ID | Category | Session ID | Hardware | Model | Config | Bundle SHA-256 | Result |
 |---|---|---|---|---|---|---|---|

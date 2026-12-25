@@ -66,3 +66,13 @@ Red cases R1-R6 were applied to isolated copies of the Direction 1 live trace. E
 | `dir1-aws-a10g-red-on-live-blue/R4` | Cross-vendor evidence | `fr-live-gpu-20261224T131815Z (tampered copy)` | Tampered copy of the Direction 1 live trace (AWS NVIDIA A10G); checked on AMD Instinct MI300X | `Qwen/Qwen2.5-1.5B-Instruct` | Red tamper case R4: Tail truncation (last 2 steps dropped) | `2de600722c9c6e2e6f2c982012f8a9bb9bed86e37b8a1df3e84bfb318aa98ef0` | PASS: TAMPER_DETECTED |
 | `dir1-aws-a10g-red-on-live-blue/R5` | Cross-vendor evidence | `fr-live-gpu-20261224T131815Z (tampered copy)` | Tampered copy of the Direction 1 live trace (AWS NVIDIA A10G); checked on AMD Instinct MI300X | `Qwen/Qwen2.5-1.5B-Instruct` | Red tamper case R5: Forged out-of-range seq 99 injected | `2de600722c9c6e2e6f2c982012f8a9bb9bed86e37b8a1df3e84bfb318aa98ef0` | PASS: TAMPER_DETECTED |
 | `dir1-aws-a10g-red-on-live-blue/R6` | Cross-vendor evidence | `fr-live-gpu-20261224T131815Z (tampered copy)` | Tampered copy of the Direction 1 live trace (AWS NVIDIA A10G); checked on AMD Instinct MI300X | `Qwen/Qwen2.5-1.5B-Instruct` | Red tamper case R6: Strict JSON tampering (duplicate key + exponent integer) | `2de600722c9c6e2e6f2c982012f8a9bb9bed86e37b8a1df3e84bfb318aa98ef0` | PASS: TAMPER_DETECTED |
+
+## R8 isolated S3 Object Lock probe (not a Level-C bundle)
+
+R8 (attempted deletion of a remote retention-locked audit root): PASS · S3 Object Lock COMPLIANCE 1d. This record is separate from the eight Level-C bundles above and is not inside the Level-C package.
+
+| Evidence ID | Category | Probe time | Storage | Payload | Evidence SHA-256 | Result |
+|---|---|---|---|---|---|---|
+| `r8-object-lock-probe` | Isolated remote retention-lock probe | 2026-12-25 00:16:59 UTC (07:16:59 ICT) | Isolated dedicated AWS S3 Object Lock bucket in `us-east-1`; COMPLIANCE, 1 day; Block Public Access 4/4; Versioning Enabled; SSE-S3 AES256 | Synthetic receipt fixture, SHA-256 `22d6670e6ff9ae4414d304b4adeff7ddf22a8fc658b5f631b0762104a13d675b`; locked version retained until 2026-12-26 01:16:59 UTC | `22d6670e6ff9ae4414d304b4adeff7ddf22a8fc658b5f631b0762104a13d675b` | PASS: AWS S3 Object Lock COMPLIANCE mode rejected delete-object-version with and without bypass, retention shortening and the downgrade to GOVERNANCE (AccessDenied: Access Denied because object protected by object lock.); object still byte-identical afterwards |
+
+File: `evidence/r8-object-lock-probe/r8-probe-evidence-r0.json`. The demo gateway still runs with the `local` anchor backend and holds zero S3 credentials; R8 was verified by this isolated probe, not by the gateway.
