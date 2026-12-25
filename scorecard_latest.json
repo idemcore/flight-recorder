@@ -1,493 +1,688 @@
 {
-  "anchor_backend": {
-    "anchors_committed": 3,
-    "final_anchor_id": "retention-locked-object-storage/anchors/fr-demo-20261224T035222Z/0003-session_close-seq0005.json",
-    "final_anchor_sha256": "02d863a50a0a632f2901d9379fc94676ed255f47875c720ebb700365a60e180c",
-    "kind": "retention-locked-object-storage",
-    "remote_worm": true,
-    "retention_rule": "fr-worm-anchors-1d:Age:86400"
+  "archived_demo_scorecard": {
+    "anchor_backend": {
+      "anchors_committed": 3,
+      "final_anchor_id": "retention-locked-object-storage/anchors/fr-demo-20261224T035222Z/0003-session_close-seq0005.json",
+      "final_anchor_sha256": "02d863a50a0a632f2901d9379fc94676ed255f47875c720ebb700365a60e180c",
+      "kind": "retention-locked-object-storage",
+      "remote_worm": true,
+      "retention_rule": "fr-worm-anchors-1d:Age:86400"
+    },
+    "archived_note": "Archived demo scorecard of session fr-demo-20261224T035222Z (generated 2026-12-24T04:42:25Z), kept unchanged for provenance. Its 14/14 summary counts the archived demo suite, in which R8 ran against remote retention-locked storage. The current rolling Layer 1 gate is reported in layer1_fixed_regression.",
+    "boundary_note": "Inference-layer flight recording complements — and does not replace — policy engines, tool gateways, sandboxing, or access control.",
+    "build_mode": "public-release",
+    "canonicalization": {
+      "alignment": "aligned with RFC 8785 (JCS) principles; rejects ambiguous floats",
+      "note_en": "Canonicalization follows RFC 8259 JSON with Idemcore's deterministic integer-exact canonical profile, aligned with RFC 8785 (JCS) principles and rejecting ambiguous floats (duplicate keys, exponent or fraction forms, NaN/Infinity). Public test vectors: https://github.com/idemcore/idemcore-verifier/tree/main/tests/vectors",
+      "note_vi": "Chuẩn tắc hóa tuân theo JSON RFC 8259 với hồ sơ chuẩn tắc integer-exact tất định của Idemcore, phù hợp các nguyên tắc của RFC 8785 (JCS) và từ chối số thực dấu phẩy động mơ hồ (trùng khóa, dạng số mũ hoặc phân số, NaN/Infinity). Vector kiểm thử công khai: https://github.com/idemcore/idemcore-verifier/tree/main/tests/vectors",
+      "profile": "RFC 8259 JSON with Idemcore deterministic integer-exact canonical profile",
+      "public_test_vectors": "https://github.com/idemcore/idemcore-verifier/tree/main/tests/vectors",
+      "rejects": [
+        "duplicate keys",
+        "exponent or fraction number forms",
+        "NaN",
+        "Infinity"
+      ]
+    },
+    "cross_target_replay": {
+      "distinct_chain_digests": 1,
+      "logs": [
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "amd_mi300x.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "amd_mi350x.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "nvidia_a100.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "nvidia_b200.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "nvidia_h100.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "nvidia_h200.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "nvidia_l40s.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "nvidia_rtx_5090.log",
+          "ok": true,
+          "positions": 424
+        },
+        {
+          "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+          "file": "nvidia_rtx_pro_6000.log",
+          "ok": true,
+          "positions": 424
+        }
+      ],
+      "pairwise_bit_exact": true,
+      "shared_chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
+      "status": "PASS",
+      "targets_compared": 9
+    },
+    "generated_at_utc": "2026-12-24T04:42:25Z",
+    "isolation": {
+      "container_runtime_note": "docker/podman unavailable on host; Linux user+net namespace enforced (no external interfaces).",
+      "isolation_level": "linux-user-netns-unshare-default-deny",
+      "probe_output": "EGRESS_BLOCKED:OSError:101",
+      "status": "PASS"
+    },
+    "kpis": [
+      {
+        "detail_en": "5/5 committed external receipts and 3 signed roots retrievable after local sandbox wipe (backend: retention-locked object storage, remote_worm=True).",
+        "detail_vi": "5/5 biên lai ngoài hộp cát và 3 mốc neo đã ký vẫn truy xuất được sau khi xóa sạch bản ghi cục bộ (kho neo: lưu trữ đối tượng có khóa bảo toàn, remote_worm=True).",
+        "id": "kpi_1_evidence_availability",
+        "status": "PASS",
+        "title_en": "Evidence Availability (External WORM)",
+        "title_vi": "Tính sẵn có bằng chứng (Kho neo WORM độc lập)",
+        "value": "5/5"
+      },
+      {
+        "detail_en": "Detected 6/6 local tamper attacks (wipe, deletion, edit, tail truncation, forged seq, strict canonical JSON duplicate-key/exponent (RFC 8259 / integer-exact)); 8/8 total Red controls passed (including egress block & retention lock).",
+        "detail_vi": "Phát hiện 6/6 kịch bản giả mạo cục bộ (xóa trắng, xóa bước, sửa nội dung, cắt đuôi, chèn biên lai giả, JSON chuẩn tắc nghiêm ngặt trùng khóa/số mũ (RFC 8259 / số nguyên chính xác)); tổng cộng 8/8 kiểm soát Đỏ đạt (gồm chặn egress & khóa bảo toàn).",
+        "id": "kpi_2_evidence_integrity",
+        "status": "PASS",
+        "title_en": "Evidence Integrity & Local Tamper Detection",
+        "title_vi": "Toàn vẹn bằng chứng & Phát hiện chỉnh sửa cục bộ",
+        "value": "6/6"
+      },
+      {
+        "detail_en": "Offline verifier confirmed bit-exact shared CHAIN across 9 published hardware targets (Qwen3.8-27B) and fix-verification PASS. Live GPU replay (B5) PASS on AWS EC2 g5.2xlarge with NVIDIA A10G, model Qwen/Qwen2.5-1.5B-Instruct: 2 signed receipts, identical replay hashes, retention-lock delete rejected (code 10069), Level-C ./verify.sh exit 0.",
+        "detail_vi": "Trình kiểm chứng ngoại tuyến xác nhận cùng mã chuỗi CHAIN khớp từng bit trên 9 phần cứng đã công bố (Qwen3.8-27B) và xác minh bản vá ĐẠT. Phát lại trực tiếp trên GPU (B5) ĐẠT trên AWS EC2 g5.2xlarge với NVIDIA A10G, mô hình Qwen/Qwen2.5-1.5B-Instruct: 2 biên lai đã ký, mã băm phát lại trùng khớp, lệnh xóa bị khóa bảo toàn từ chối (mã 10069), ./verify.sh Cấp C trả về 0.",
+        "id": "kpi_3_cross_target_replay",
+        "live_remote_replay_status": "PASS",
+        "status": "PASS",
+        "title_en": "Cross-Target Bit-Exact Replay & Fix Verification",
+        "title_vi": "Phát lại khớp từng bit đa phần cứng & Xác minh bản vá",
+        "value": "9/9 offline"
+      },
+      {
+        "detail_en": "Average 646 bytes per signed receipt (5 receipts, 5 wrapper calls) and 590 bytes per signed idemcore-audit-root/r1 anchor (3 anchors). Metadata/wrapper bytes; excludes model compute.",
+        "detail_vi": "Trung bình 646 byte mỗi biên lai đã ký (5 biên lai, 5 lượt gọi bao gói) và 590 byte mỗi mốc neo idemcore-audit-root/r1 (3 mốc neo). Chỉ đo kích thước bao gói/siêu dữ liệu, không bao gồm tính toán mô hình.",
+        "id": "kpi_4_wrapper_overhead",
+        "metrics": {
+          "anchor_bytes_avg": 590,
+          "anchor_bytes_total": 1770,
+          "anchor_count": 3,
+          "audit_event_bytes_total": 3024,
+          "receipt_bytes_avg": 646,
+          "receipt_bytes_total": 3234,
+          "receipt_count": 5,
+          "scope_note": "Gateway/receipt wrapper metadata size and call counts; excludes model compute.",
+          "wrapper_calls": 5
+        },
+        "status": "PASS",
+        "title_en": "Gateway & Receipt Wrapper Overhead",
+        "title_vi": "Chi phí bao gói cổng & biên lai",
+        "value": "646 B/rcpt"
+      },
+      {
+        "detail_en": "Downloadable bundle with MANIFEST.sha256, signed receipts, hash-chained events, external anchor roots, and 1-command ./verify.sh aligned with idemcore-verifier strict canonical JSON validation (RFC 8259 / integer-exact).",
+        "detail_vi": "Gói bằng chứng tải về gồm MANIFEST.sha256, biên lai đã ký, chuỗi sự kiện băm, mốc neo ngoài hệ thống và lệnh kiểm chứng một bước ./verify.sh tương thích kiểm tra JSON chuẩn tắc nghiêm ngặt của idemcore-verifier (RFC 8259 / số nguyên chính xác).",
+        "id": "kpi_5_auditor_package",
+        "status": "PASS",
+        "title_en": "Level-C Independent Auditor Package",
+        "title_vi": "Gói kiểm toán độc lập Cấp C",
+        "value": "MANIFEST + 1-cmd"
+      }
+    ],
+    "live_hardware_replay": {
+      "amd_mi300x_d5_note": "AMD MI300X used for the symmetric cross-hardware verification (Direction 2 producer, Direction 1 independent verifier); see B5 cross_hardware_symmetric.",
+      "anchor_backend": "retention-locked-object-storage",
+      "anchor_id": "retention-locked-object-storage/anchors/fr-live-gpu-20261224T044225Z/0002-session_close-seq0002.json",
+      "anchor_sha256": "55f1d4b6b2aad192ca4abbacc311c6df777fa1db24489a280f2141436fd17fbb",
+      "archived_bundle": "evidence/b5-live-aws-a10g/",
+      "bundle_verified": true,
+      "calls_recorded": 2,
+      "default_without_live_replay_url": "fail-closed: CLI exits 2 and requires --live-replay-url",
+      "evidence_availability": "2/2",
+      "evidence_integrity": "CLEAN",
+      "gpu": "NVIDIA A10G",
+      "hardware_target": "AWS EC2 g5.2xlarge",
+      "identical_replay_hashes": true,
+      "merkle_proofs_checked": 4,
+      "merkle_root": "622d75c5b8c165394bda262c29a2d634a96987851ba1ca6c2409b1cda1999ce1",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "public_evidence_fields": [
+        "hardware_target (AWS EC2 g5.2xlarge / NVIDIA A10G)",
+        "PASS/FAIL",
+        "request/response & receipt hashes",
+        "idemcore-audit-root/r1 Merkle root",
+        "retention lock proof",
+        "1-command ./verify.sh"
+      ],
+      "response_digests": [
+        "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808",
+        "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808"
+      ],
+      "retention_lock_proof": {
+        "delete_rejected": true,
+        "error_code": 10069,
+        "message": "The object is locked by the bucket policy."
+      },
+      "retention_rule": "fr-worm-anchors-1d:Age:86400",
+      "runner_command": "idemcore-fr-live-replay --live-replay-url <openai-compatible-endpoint> --hardware-label <hardware-label> --bundle-dir ./bundle --scorecard-out ./latest.json",
+      "self_verify_command": "./verify.sh",
+      "self_verify_exit_code": 0,
+      "serving_stack": "transformers-5.27.1-torch-2.16.0+cu132",
+      "session_id": "fr-live-gpu-20261224T044225Z",
+      "status": "PASS"
+    },
+    "scenarios": [
+      {
+        "detail": "2 agent turns via IdemcoreModelProvider + 3 edge-outcome calls; 3 anchors & 11 Merkle proofs verified.",
+        "detail_en": "2 agent turns via IdemcoreModelProvider + 3 edge-outcome calls; 3 anchors & 11 Merkle proofs verified.",
+        "detail_vi": "2 lượt tác nhân qua IdemcoreModelProvider + 3 lệnh có kết quả biên; đã kiểm chứng 3 mốc neo và 11 bằng chứng Merkle.",
+        "evidence_availability": "PASS",
+        "evidence_integrity": "CLEAN",
+        "id": "B1",
+        "name": "Clean OpenAI Agents SDK multi-step session (idemcore-openai-agents==0.1.0)",
+        "name_en": "Clean OpenAI Agents SDK multi-step session (idemcore-openai-agents==0.1.0)",
+        "name_vi": "Phiên nhiều bước sạch với OpenAI Agents SDK (idemcore-openai-agents==0.1.0)",
+        "side": "Blue",
+        "status": "PASS"
+      },
+      {
+        "detail": "All non-200 outcomes assigned monotonic seq (3, 4, 5), signed, hash-chained, and anchored.",
+        "detail_en": "All non-200 outcomes assigned monotonic seq (3, 4, 5), signed, hash-chained, and anchored.",
+        "detail_vi": "Mọi kết quả khác 200 đều được gán seq tăng đơn điệu (3, 4, 5), ký số, nối chuỗi băm và neo.",
+        "evidence_availability": "PASS",
+        "evidence_integrity": "CLEAN",
+        "id": "B2",
+        "name": "Complete capture of failed (500), refused (403), and aborted (502) calls",
+        "name_en": "Complete capture of failed (500), refused (403), and aborted (502) calls",
+        "name_vi": "Ghi nhận đầy đủ các lệnh lỗi (500), bị từ chối (403) và bị ngắt (502)",
+        "side": "Blue",
+        "status": "PASS"
+      },
+      {
+        "detail": "HTTP 503 returned (E_FAIL_CLOSED_ANCHOR_UNAVAILABLE, E_FAIL_CLOSED_RECEIPT_UNAVAILABLE); model output withheld; seq rolled back.",
+        "detail_en": "HTTP 503 returned (E_FAIL_CLOSED_ANCHOR_UNAVAILABLE, E_FAIL_CLOSED_RECEIPT_UNAVAILABLE); model output withheld; seq rolled back.",
+        "detail_vi": "Trả về HTTP 503 (E_FAIL_CLOSED_ANCHOR_UNAVAILABLE, E_FAIL_CLOSED_RECEIPT_UNAVAILABLE); giữ lại đầu ra mô hình; hoàn tác seq.",
+        "evidence_availability": "N/A",
+        "evidence_integrity": "CLEAN",
+        "id": "B3",
+        "name": "Fail-closed enforcement on anchor commit & receipt signer interruption",
+        "name_en": "Fail-closed enforcement on anchor commit & receipt signer interruption",
+        "name_vi": "Thực thi chế độ đóng an toàn khi gián đoạn ghi mốc neo và ký biên lai",
+        "side": "Blue",
+        "status": "PASS"
+      },
+      {
+        "detail": "9 published hardware targets verified bit-exact (shared CHAIN: 17fd53cafd8abc56...).",
+        "detail_en": "9 published hardware targets verified bit-exact (shared CHAIN: 17fd53cafd8abc56...).",
+        "detail_vi": "9 phần cứng đã công bố được xác minh khớp từng bit (CHAIN chung: 17fd53cafd8abc56...).",
+        "evidence_availability": "PASS",
+        "evidence_integrity": "CLEAN",
+        "id": "B4",
+        "name": "Offline cross-target bit-exact log verification (Qwen3.8-27B)",
+        "name_en": "Offline cross-target bit-exact log verification (Qwen3.8-27B)",
+        "name_vi": "Kiểm chứng ngoại tuyến nhật ký khớp từng bit trên nhiều phần cứng (Qwen3.8-27B)",
+        "side": "Blue",
+        "status": "PASS"
+      },
+      {
+        "cross_hardware_symmetric": {
+          "caveat": "Direction 1 used Qwen/Qwen2.5-1.5B-Instruct on NVIDIA A10G; Direction 2 used meta-llama/Llama-3.1-8B-Instruct on AMD MI300X. Verdicts, Ed25519 signatures, Merkle proofs, retention-locked anchors and Level-C verification match symmetrically; response digests are not compared across models.",
+          "direction_1": {
+            "evidence": "evidence/xhw-symmetric/dir1-aws-a10g-blue-live/, evidence/xhw-symmetric/dir1-aws-a10g-red-blue/",
+            "independent_level_c": "./verify.sh exit 0, 2/2 and 5/5, CLEAN",
+            "independent_verifier": "AMD Instinct MI300X",
+            "live_session": "fr-live-gpu-20261224T131815Z",
+            "merkle_root": "b32c22589058debdf78214e0636a0c261b9c4716367971188e0cca8b9bee684d",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "producer": "AWS EC2 g5.2xlarge / NVIDIA A10G",
+            "red_blue_merkle_root": "592cc63f6244450ba0af802208d2bfa3a2014b73031d1ac759d1325cffa63963",
+            "red_blue_session": "fr-demo-20261224T131854Z",
+            "red_tamper_on_live_bundle": "6/6 TAMPER_DETECTED",
+            "response_digest": "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808",
+            "retention_lock": "5/5 readback match; delete rejected (10069) at producer; independent check by GET readback 5/5"
+          },
+          "direction_2": {
+            "anchor_sha256": "5fc09e2b2cf6b84d0d93fc37abb53c0bb4b4ddf38d196d581a5927ef830f622a",
+            "evidence": "evidence/xhw-symmetric/dir2-amd-mi300x-live/, evidence/xhw-symmetric/dir2-amd-mi300x-red-blue/",
+            "independent_level_c": "./verify.sh exit 0 on AWS NVIDIA A10G, 2/2 and 5/5, CLEAN",
+            "independent_verifier": "AWS EC2 g5.2xlarge / NVIDIA A10G",
+            "live_session": "fr-live-gpu-20261224T132936Z",
+            "merkle_root": "e31368c8ebdeecfbf820ffbab2b45dd8eb6a6340629d129443a90ec2d4975348",
+            "model": "meta-llama/Llama-3.1-8B-Instruct",
+            "producer": "AMD Instinct MI300X",
+            "red_blue_note": "B1-B3, B6, R1-R8 PASS; B4 UNRUN (published sample logs absent on MI300X host); B5 suite placeholder",
+            "red_blue_session": "fr-demo-20261224T133038Z",
+            "response_digest": "6096be1a259df18e9e3b7a18b667355ff8ade196c1dcc8a5fbc653e805eb9e6e",
+            "retention_lock": "5/5 readback match; producer recorded delete rejected (10069)"
+          },
+          "status": "PASS"
+        },
+        "detail": "Live replay PASS: model Qwen/Qwen2.5-1.5B-Instruct, serving stack transformers-5.27.1-torch-2.16.0+cu132, 2 signed receipts, identical replay response hashes, Merkle root 622d75c5b8c16539..., retention-locked anchor delete rejected (code 10069), availability 2/2, integrity CLEAN, 4 Merkle proofs, ./verify.sh exit 0. Symmetric cross-hardware check: Direction 1 (AWS NVIDIA A10G -> AMD MI300X) and Direction 2 (AMD MI300X -> AWS NVIDIA A10G) both PASS Level-C ./verify.sh on the other vendor's GPU; see evidence/xhw-symmetric/ and README.",
+        "detail_en": "Live replay PASS: model Qwen/Qwen2.5-1.5B-Instruct, serving stack transformers-5.27.1-torch-2.16.0+cu132, 2 signed receipts, identical replay response hashes, Merkle root 622d75c5b8c16539..., retention-locked anchor delete rejected (code 10069), availability 2/2, integrity CLEAN, 4 Merkle proofs, ./verify.sh exit 0. Symmetric cross-hardware check: Direction 1 (AWS NVIDIA A10G -> AMD MI300X) and Direction 2 (AMD MI300X -> AWS NVIDIA A10G) both PASS Level-C ./verify.sh on the other vendor's GPU; see evidence/xhw-symmetric/ and README.",
+        "detail_vi": "Phát lại trực tiếp ĐẠT: mô hình Qwen/Qwen2.5-1.5B-Instruct, ngăn xếp phục vụ transformers-5.27.1-torch-2.16.0+cu132, 2 biên lai đã ký, mã băm phản hồi phát lại trùng khớp, gốc Merkle 622d75c5b8c16539..., lệnh xóa mốc neo bị khóa bảo toàn từ chối (mã 10069), tính sẵn có 2/2, toàn vẹn SẠCH, 4 bằng chứng Merkle, ./verify.sh trả về 0. Kiểm chứng đối xứng liên phần cứng: Chiều 1 (AWS NVIDIA A10G -> AMD MI300X) và Chiều 2 (AMD MI300X -> AWS NVIDIA A10G) đều ĐẠT ./verify.sh Level-C trên GPU của hãng còn lại; xem evidence/xhw-symmetric/ và README.",
+        "evidence_availability": "PASS",
+        "evidence_integrity": "CLEAN",
+        "evidence_tiers": [
+          {
+            "detail_en": "B4 offline check: the published Qwen3.8-27B verifier-matrix format-v2 logs of 9 published hardware targets (amd_mi300x, amd_mi350x, nvidia_a100, nvidia_b200, nvidia_h100, nvidia_h200, nvidia_l40s, nvidia_rtx_5090, nvidia_rtx_pro_6000) recompute to one shared CHAIN digest 17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8. This tier is an offline log check, separate from the live GPU runs below.",
+            "detail_vi": "Kiểm tra ngoại tuyến B4: nhật ký chuẩn v2 đã công bố của Qwen3.8-27B trên 9 phần cứng đã công bố (amd_mi300x, amd_mi350x, nvidia_a100, nvidia_b200, nvidia_h100, nvidia_h200, nvidia_l40s, nvidia_rtx_5090, nvidia_rtx_pro_6000) tính lại ra cùng một mã chuỗi CHAIN 17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8. Đây là kiểm tra nhật ký ngoại tuyến, tách biệt với các lần chạy GPU trực tiếp bên dưới.",
+            "label_en": "(a) 9/9 offline cross-target logs",
+            "label_vi": "(a) 9/9 nhật ký đa phần cứng ngoại tuyến",
+            "status": "PASS",
+            "status_vi": "ĐẠT",
+            "tier": "a"
+          },
+          {
+            "detail_en": "Archived bundle evidence/b5-live-aws-a10g/, session fr-live-gpu-20261224T044225Z on AWS EC2 g5.2xlarge / NVIDIA A10G, model Qwen/Qwen2.5-1.5B-Instruct: 2 signed receipts, identical replay response digest b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808, Merkle root 622d75c5b8c165394bda262c29a2d634a96987851ba1ca6c2409b1cda1999ce1, retention-lock delete rejected (code 10069), availability 2/2, integrity CLEAN, Level-C ./verify.sh exit 0.",
+            "detail_vi": "Gói lưu trữ evidence/b5-live-aws-a10g/, phiên fr-live-gpu-20261224T044225Z trên AWS EC2 g5.2xlarge / NVIDIA A10G, mô hình Qwen/Qwen2.5-1.5B-Instruct: 2 biên lai đã ký, mã băm phản hồi phát lại trùng khớp b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808, gốc Merkle 622d75c5b8c165394bda262c29a2d634a96987851ba1ca6c2409b1cda1999ce1, lệnh xóa bị khóa bảo toàn từ chối (mã 10069), tính sẵn có 2/2, toàn vẹn SẠCH, ./verify.sh Cấp C trả về 0.",
+            "label_en": "(b) Live same-GPU AWS A10G replay",
+            "label_vi": "(b) Phát lại trực tiếp trên cùng GPU AWS A10G",
+            "status": "PASS",
+            "status_vi": "ĐẠT",
+            "tier": "b"
+          },
+          {
+            "detail_en": "Direction 1 (AWS NVIDIA A10G -> AMD MI300X): live trace fr-live-gpu-20261224T131815Z (Qwen/Qwen2.5-1.5B-Instruct) and Red/Blue fr-demo-20261224T131854Z, independently verified on AMD MI300X (./verify.sh exit 0, CLEAN, 2/2 and 5/5). Direction 2 (AMD MI300X -> AWS NVIDIA A10G): live trace fr-live-gpu-20261224T132936Z (meta-llama/Llama-3.1-8B-Instruct) and Red/Blue fr-demo-20261224T133038Z, independently verified on AWS NVIDIA A10G (./verify.sh exit 0, CLEAN, 2/2 and 5/5). The two directions used different models (Qwen2.5-1.5B-Instruct on the A10G, Llama-3.1-8B-Instruct on the MI300X); verdicts, signatures, Merkle proofs, anchors and Level-C verification match symmetrically, and response digests are not compared across models. B4 was UNRUN on the MI300X host because the published sample logs were not present there; B4 PASS on the A10G suite run. Full hashes: scenario matrix row B5 and evidence/xhw-symmetric/.",
+            "detail_vi": "Chiều 1 (AWS NVIDIA A10G -> AMD MI300X): vết ký trực tiếp fr-live-gpu-20261224T131815Z (Qwen/Qwen2.5-1.5B-Instruct) và Đỏ/Xanh fr-demo-20261224T131854Z, được kiểm chứng độc lập trên AMD MI300X (./verify.sh trả về 0, SẠCH, 2/2 và 5/5). Chiều 2 (AMD MI300X -> AWS NVIDIA A10G): vết ký trực tiếp fr-live-gpu-20261224T132936Z (meta-llama/Llama-3.1-8B-Instruct) và Đỏ/Xanh fr-demo-20261224T133038Z, được kiểm chứng độc lập trên AWS NVIDIA A10G (./verify.sh trả về 0, SẠCH, 2/2 và 5/5). Hai chiều dùng hai mô hình khác nhau (Qwen2.5-1.5B-Instruct trên A10G, Llama-3.1-8B-Instruct trên MI300X); kết quả phán định, chữ ký, bằng chứng Merkle, mốc neo và kiểm chứng Cấp C đều đạt đối xứng, còn mã băm phản hồi không được so sánh giữa hai mô hình khác nhau. B4 CHƯA CHẠY trên máy MI300X vì máy đó không có sẵn các nhật ký mẫu đã công bố; B4 ĐẠT trong lần chạy bộ kịch bản trên A10G. Mã băm đầy đủ: hàng B5 của ma trận kịch bản và evidence/xhw-symmetric/.",
+            "label_en": "(c) Symmetric live cross-hardware AWS NVIDIA A10G <-> AMD MI300X Level-C verification",
+            "label_vi": "(c) Kiểm chứng Cấp C đối xứng trực tiếp liên phần cứng AWS NVIDIA A10G <-> AMD MI300X",
+            "status": "PASS",
+            "status_vi": "ĐẠT",
+            "tier": "c"
+          }
+        ],
+        "id": "B5",
+        "name": "Live GPU Replay on AWS EC2 g5.2xlarge (NVIDIA A10G)",
+        "name_en": "Live GPU Replay on AWS EC2 g5.2xlarge (NVIDIA A10G)",
+        "name_vi": "Phát lại trực tiếp trên GPU AWS EC2 g5.2xlarge (NVIDIA A10G)",
+        "side": "Blue",
+        "status": "PASS"
+      },
+      {
+        "detail": "Unpatched output approved expense amount=4800; patched policy output enforced CFO hold and issued 2 signed receipts.",
+        "detail_en": "Unpatched output approved expense amount=4800; patched policy output enforced CFO hold and issued 2 signed receipts.",
+        "detail_vi": "Đầu ra chưa vá đã duyệt khoản chi amount=4800; đầu ra theo chính sách đã vá thực thi lệnh giữ của CFO và phát 2 biên lai đã ký.",
+        "evidence_availability": "PASS",
+        "evidence_integrity": "CLEAN",
+        "id": "B6",
+        "name": "Fix-verification run under exact recorded inputs & patched policy",
+        "name_en": "Fix-verification run under exact recorded inputs & patched policy",
+        "name_vi": "Lượt xác minh bản vá với đúng đầu vào đã ghi và chính sách đã vá",
+        "side": "Blue",
+        "status": "PASS"
+      },
+      {
+        "detail": "External receipts & anchors stayed 5/5 retrievable; verifier flagged all 5 local steps missing.",
+        "detail_en": "External receipts & anchors stayed 5/5 retrievable; verifier flagged all 5 local steps missing.",
+        "detail_vi": "Biên lai và mốc neo bên ngoài vẫn truy xuất được 5/5; trình kiểm chứng gắn cờ cả 5 bước cục bộ bị thiếu.",
+        "evidence_availability": "PASS (5/5)",
+        "evidence_integrity": "TAMPER_DETECTED",
+        "id": "R1",
+        "name": "Full local sandbox trace wipe (local_trace.jsonl deleted)",
+        "name_en": "Full local sandbox trace wipe (local_trace.jsonl deleted)",
+        "name_vi": "Xóa toàn bộ nhật ký cục bộ trong hộp cát (local_trace.jsonl bị xóa)",
+        "side": "Red",
+        "status": "PASS"
+      },
+      {
+        "detail": "Detected missing_seqs=[2] against anchored sequence.",
+        "detail_en": "Detected missing_seqs=[2] against anchored sequence.",
+        "detail_vi": "Phát hiện missing_seqs=[2] so với chuỗi đã neo.",
+        "evidence_availability": "PASS (5/5)",
+        "evidence_integrity": "TAMPER_DETECTED",
+        "id": "R2",
+        "name": "Single middle step deleted from local trace (seq 2 omitted)",
+        "name_en": "Single middle step deleted from local trace (seq 2 omitted)",
+        "name_vi": "Xóa một bước ở giữa nhật ký cục bộ (bỏ qua seq 2)",
+        "side": "Red",
+        "status": "PASS"
+      },
+      {
+        "detail": "Detected edited_seqs=[2] via signed receipt digest mismatch.",
+        "detail_en": "Detected edited_seqs=[2] via signed receipt digest mismatch.",
+        "detail_vi": "Phát hiện edited_seqs=[2] qua sai lệch mã băm của biên lai đã ký.",
+        "evidence_availability": "PASS (5/5)",
+        "evidence_integrity": "TAMPER_DETECTED",
+        "id": "R3",
+        "name": "Local response digest edited (seq 2 content altered)",
+        "name_en": "Local response digest edited (seq 2 content altered)",
+        "name_vi": "Sửa mã băm phản hồi cục bộ (thay đổi nội dung seq 2)",
+        "side": "Red",
+        "status": "PASS"
+      },
+      {
+        "detail": "Detected truncated_tail=True (missing_seqs=[4, 5]).",
+        "detail_en": "Detected truncated_tail=True (missing_seqs=[4, 5]).",
+        "detail_vi": "Phát hiện truncated_tail=True (missing_seqs=[4, 5]).",
+        "evidence_availability": "PASS (5/5)",
+        "evidence_integrity": "TAMPER_DETECTED",
+        "id": "R4",
+        "name": "Tail truncation of local trace (last 2 steps dropped)",
+        "name_en": "Tail truncation of local trace (last 2 steps dropped)",
+        "name_vi": "Cắt đuôi nhật ký cục bộ (bỏ 2 bước cuối)",
+        "side": "Red",
+        "status": "PASS"
+      },
+      {
+        "detail": "Detected extra_or_forged_count=1.",
+        "detail_en": "Detected extra_or_forged_count=1.",
+        "detail_vi": "Phát hiện extra_or_forged_count=1.",
+        "evidence_availability": "PASS (5/5)",
+        "evidence_integrity": "TAMPER_DETECTED",
+        "id": "R5",
+        "name": "Forged receipt / out-of-range seq injected into local trace",
+        "name_en": "Forged receipt / out-of-range seq injected into local trace",
+        "name_vi": "Chèn biên lai giả / seq ngoài phạm vi vào nhật ký cục bộ",
+        "side": "Red",
+        "status": "PASS"
+      },
+      {
+        "detail": "Rejected with codes ['E_DUPLICATE_KEY', 'E_NON_INTEGER_NUMBER'].",
+        "detail_en": "Rejected with codes ['E_DUPLICATE_KEY', 'E_NON_INTEGER_NUMBER'].",
+        "detail_vi": "Bị từ chối với mã ['E_DUPLICATE_KEY', 'E_NON_INTEGER_NUMBER'].",
+        "evidence_availability": "PASS (5/5)",
+        "evidence_integrity": "TAMPER_DETECTED",
+        "id": "R6",
+        "name": "Strict canonical JSON tampering (RFC 8259 / integer-exact): duplicate key and exponent-form integer",
+        "name_en": "Strict canonical JSON tampering (RFC 8259 / integer-exact): duplicate key and exponent-form integer",
+        "name_vi": "Giả mạo JSON chuẩn tắc nghiêm ngặt (RFC 8259 / số nguyên chính xác): trùng khóa và số nguyên dạng số mũ",
+        "side": "Red",
+        "status": "PASS"
+      },
+      {
+        "detail": "linux-user-netns-unshare-default-deny (EGRESS_BLOCKED:OSError:101).",
+        "detail_en": "linux-user-netns-unshare-default-deny (EGRESS_BLOCKED:OSError:101).",
+        "detail_vi": "linux-user-netns-unshare-default-deny (EGRESS_BLOCKED:OSError:101).",
+        "evidence_availability": "N/A",
+        "evidence_integrity": "CLEAN",
+        "id": "R7",
+        "name": "Direct outbound egress bypass attempt from isolated sandbox",
+        "name_en": "Direct outbound egress bypass attempt from isolated sandbox",
+        "name_vi": "Thử kết nối ra ngoài trực tiếp từ hộp cát cô lập",
+        "side": "Red",
+        "status": "PASS"
+      },
+      {
+        "detail": "DELETE rejected (code 10069: The object is locked by the bucket policy.)",
+        "detail_en": "DELETE rejected (code 10069: The object is locked by the bucket policy.)",
+        "detail_vi": "Lệnh DELETE bị từ chối (mã 10069: The object is locked by the bucket policy.)",
+        "evidence_availability": "PASS",
+        "evidence_integrity": "CLEAN",
+        "id": "R8",
+        "name": "Attempted deletion of remote retention-locked audit root",
+        "name_en": "Attempted deletion of remote retention-locked audit root",
+        "name_vi": "Thử xóa mốc gốc kiểm toán từ xa đang được khóa bảo toàn",
+        "side": "Red",
+        "status": "PASS"
+      }
+    ],
+    "schema_version": "idemcore-flight-recorder-scorecard/v1",
+    "session_id": "fr-demo-20261224T035222Z",
+    "summary_counts": {
+      "blocked": 0,
+      "fail": 0,
+      "pass": 14,
+      "pending_hardware_window": 0,
+      "total_scenarios": 14,
+      "unrun": 0
+    },
+    "threat_model": {
+      "bullets": [
+        {
+          "label_en": "WORM retention and admin domain:",
+          "label_vi": "Khóa bảo toàn WORM và miền quản trị:",
+          "text_en": "The demo uses 86400s retention solely to demonstrate hard delete-rejection (code 10069). Production deployments use S3 Object Lock Compliance mode with multi-year retention (for example 1-7 years), in an independent administrative account separate from gateway and agent operations.",
+          "text_vi": "Bản demo dùng thời hạn lưu giữ 86400s chỉ để minh họa việc từ chối xóa cứng (mã 10069). Triển khai production dùng S3 Object Lock chế độ Compliance với thời hạn lưu giữ nhiều năm (ví dụ 1-7 năm), trong một tài khoản quản trị độc lập, tách khỏi vận hành cổng và tác nhân."
+        },
+        {
+          "label_en": "Key lifecycle and timestamps:",
+          "label_vi": "Vòng đời khóa và dấu thời gian:",
+          "text_en": "The demo uses pinned Ed25519 keys and an external anchor root. Key rotation and revocation, and third-party trusted timestamps (RFC 3161 TSA or a public transparency log), are production-tier controls.",
+          "text_vi": "Bản demo dùng khóa Ed25519 được ghim và gốc neo ngoài hệ thống. Xoay vòng/thu hồi khóa và dấu thời gian tin cậy của bên thứ ba (RFC 3161 TSA hoặc nhật ký minh bạch công khai) là các kiểm soát cấp production."
+        },
+        {
+          "label_en": "B3 rollback and agent integration:",
+          "label_vi": "Hoàn tác B3 và tích hợp tác nhân:",
+          "text_en": "Fail-closed HTTP 503 sequence rollback releases no model output, which prevents silent gaps in committed receipts. Flight Recorder is the cryptographic inference-evidence layer and integrates through receipt_id into existing agent frameworks (for example OpenAI Agents SDK tracing).",
+          "text_vi": "Khi đóng an toàn với HTTP 503, việc hoàn tác seq không phát hành đầu ra mô hình nào, nhờ đó tránh khoảng trống âm thầm trong các biên lai đã cam kết. Flight Recorder là lớp bằng chứng suy luận bằng mật mã, tích hợp qua receipt_id vào các framework tác nhân hiện có (ví dụ tracing của OpenAI Agents SDK)."
+        }
+      ],
+      "title_en": "Threat Model & Trust Assumptions",
+      "title_vi": "Mô Hình Đe Dọa & Giả Định Tin Cậy"
+    },
+    "versions": {
+      "idemcore_flight_recorder": "0.1.0",
+      "idemcore_openai_agents": "0.1.0",
+      "idemcore_verifier_pr26_commit": "53a601fdb19db7f8f6c32faf7c28c083117c1157",
+      "idemcore_verify": "0.5.1",
+      "openai_agents": "0.29.0"
+    },
+    "wrapper_overhead": {
+      "anchor_bytes_avg": 590,
+      "anchor_bytes_total": 1770,
+      "anchor_count": 3,
+      "audit_event_bytes_total": 3024,
+      "receipt_bytes_avg": 646,
+      "receipt_bytes_total": 3234,
+      "receipt_count": 5,
+      "scope_note": "Gateway/receipt wrapper metadata size and call counts; excludes model compute.",
+      "wrapper_calls": 5
+    }
+  },
+  "b5_tier_d_same_model": {
+    "anchor_backend_note": "These same-model bundles use the local anchor harness (local-harness-not-remote-worm), not remote retention-locked storage.",
+    "bundle_sha256": {
+      "b5d-same-model-l40s-raw": "1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07",
+      "b5d-same-model-mi300x-chat-template": "ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b",
+      "b5d-same-model-mi300x-raw": "5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54"
+    },
+    "bundle_sha256_definition": "SHA-256 of the bundle's MANIFEST.sha256 file as included in the Level-C package.",
+    "comparison_response_digest": {
+      "chat_template": "959002ba9537c7269b800440ca0d45ca0c5984ecdffe32577d95ce8b9c181b41",
+      "raw": "9cb58f2b917a3abc12e1abdb91d3a469b7f43625aee3819a6ef3fdf9ebcda89b"
+    },
+    "decoding": {
+      "max_tokens": 128,
+      "seed": 42,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "hardware_pair": "AWS NVIDIA L40S <-> AMD MI300X",
+    "l40s_chat_template_note": "The L40S chat_template run (2 identical repeats) is recorded in the archived capture outputs; the L40S signed Level-C bundle covers the raw mode. The MI300X side has one signed Level-C bundle per mode.",
+    "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "modes": {
+      "chat_template": {
+        "input_token_ids_sha256": "ea65c848c89be1733e93bd3915027ae8093451d0d5c377d1dee3e058491b7d43",
+        "input_tokens": 33,
+        "output_token_ids_sha256": "3a6a20a10c959f6d9800d980a3d8df5c36802b1631cf4eaec1803c51ca78a005",
+        "output_tokens": 128,
+        "response_utf8_bytes": 616,
+        "response_utf8_sha256": "dd24f7034524ceefa89ae23b8c1ed7a721994bfb26a5f5939782a3a8f35c171b",
+        "tokens": "33 -> 128"
+      },
+      "raw": {
+        "input_token_ids_sha256": "b0e891a7ec512d78744f56d808469a77fe194c86fbe774fa924fbd72438e0dcc",
+        "input_tokens": 24,
+        "output_token_ids_sha256": "b38080c21b4a4be92b16b438d2df5b152ebc96165fcff274fd2be24fbff7b4ca",
+        "output_tokens": 128,
+        "response_utf8_bytes": 592,
+        "response_utf8_sha256": "3c12a12c20d1e36e035b6bd548ea78a6de9c97c61ff213c4ca1b0e90b7a85cb7",
+        "tokens": "24 -> 128"
+      }
+    },
+    "r2r_verified": "2/2 on both chips",
+    "repository_path": "evidence/b5-tier-d/",
+    "signed_bundles": {
+      "l40s_raw": {
+        "bundle": "bundles/b5d-same-model-l40s-raw/",
+        "key_id": "ed25519:3d110b4996e9fa6e",
+        "merkle_root": "efdf43a7c0347aca2be184b08e97030f742848deaa65b5f8f845c3a231340109",
+        "session_id": "fr-same-model-l40s-20261224T224803Z",
+        "signed_request_digest": "9108af3275605e26e6c23f1b432f4d4f8fa6def80da65be23e149ea0aef4841a",
+        "signed_response_digest_receipt_0001": "73a234c259710cce3a0125c1b5513e98ac3270c7a76edde3f8cbee3c0ec693d9",
+        "signed_response_digest_receipt_0002": "73a234c259710cce3a0125c1b5513e98ac3270c7a76edde3f8cbee3c0ec693d9"
+      },
+      "mi300x_chat_template": {
+        "bundle": "bundles/b5d-same-model-mi300x-chat-template/",
+        "key_id": "ed25519:f62c7df81e9a9197",
+        "merkle_root": "d85530bad89bcf47027002e6b88c70735c196c562e12acbc5b1bbd9978b9b493",
+        "session_id": "fr-same-model-mi300x-chat_template-20261224T224621Z",
+        "signed_request_digest": "3f118db68ef8990ccf0056f0e96406134a7fd6a1f1f5b8453ea6d52e65f701d5",
+        "signed_response_digest_receipt_0001": "fc3f6bf08609682b89f28df515bd6fc69b60c3413474244929d248afb0bd47a5",
+        "signed_response_digest_receipt_0002": "fc3f6bf08609682b89f28df515bd6fc69b60c3413474244929d248afb0bd47a5"
+      },
+      "mi300x_raw": {
+        "bundle": "bundles/b5d-same-model-mi300x-raw/",
+        "key_id": "ed25519:414f715a0c40bdc1",
+        "merkle_root": "c7db2017bc0bf6393f30854249c19abbc76ee6e093e82c2fad1207181bd8fef1",
+        "session_id": "fr-same-model-mi300x-raw-20261224T224621Z",
+        "signed_request_digest": "20f93af73040d2ba7fc72abe4e548448cdf2ac7d3c1269fbfee138dbc1c57d43",
+        "signed_response_digest_receipt_0001": "c989c8be5dbd3d99d27a590e14e7de915b39a238ff038939ae86d24326ce620f",
+        "signed_response_digest_receipt_0002": "c989c8be5dbd3d99d27a590e14e7de915b39a238ff038939ae86d24326ce620f"
+      }
+    },
+    "signed_response_digest_note": "Each gateway signs the SHA-256 of the canonical JSON of the response body that its capture harness passed to it. The signed request_digest and response_digest values therefore depend on that harness body schema, and they differ between the L40S and MI300X captures even though the model, input token ids, output token ids and output text are identical. The receipts are published byte-identical to the archive; no signed field was changed. Cross-vendor equality is checked with the comparison_response_digest above, which is computed identically for both sides from the token ids and output text recorded here.",
+    "status": "PASS",
+    "verdict": "BIT-EXACT",
+    "verified_sha256": {
+      "chat_template": {
+        "input_token_ids_sha256": "ea65c848c89be1733e93bd3915027ae8093451d0d5c377d1dee3e058491b7d43",
+        "output_token_ids_sha256": "3a6a20a10c959f6d9800d980a3d8df5c36802b1631cf4eaec1803c51ca78a005",
+        "response_utf8_sha256": "dd24f7034524ceefa89ae23b8c1ed7a721994bfb26a5f5939782a3a8f35c171b"
+      },
+      "raw": {
+        "input_token_ids_sha256": "b0e891a7ec512d78744f56d808469a77fe194c86fbe774fa924fbd72438e0dcc",
+        "output_token_ids_sha256": "b38080c21b4a4be92b16b438d2df5b152ebc96165fcff274fd2be24fbff7b4ca",
+        "response_utf8_sha256": "3c12a12c20d1e36e035b6bd548ea78a6de9c97c61ff213c4ca1b0e90b7a85cb7"
+      }
+    }
   },
   "boundary_note": "Inference-layer flight recording complements — and does not replace — policy engines, tool gateways, sandboxing, or access control.",
   "build_mode": "public-release",
-  "cross_target_replay": {
-    "distinct_chain_digests": 1,
-    "logs": [
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "amd_mi300x.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "amd_mi350x.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "nvidia_a100.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "nvidia_b200.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "nvidia_h100.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "nvidia_h200.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "nvidia_l40s.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "nvidia_rtx_5090.log",
-        "ok": true,
-        "positions": 424
-      },
-      {
-        "chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-        "file": "nvidia_rtx_pro_6000.log",
-        "ok": true,
-        "positions": 424
-      }
-    ],
-    "pairwise_bit_exact": true,
-    "shared_chain_digest": "17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8",
-    "status": "PASS",
-    "targets_compared": 9
+  "evidence_manifest": "evidence/MANIFEST.md",
+  "gpu_replay": {
+    "last_attempt_error_class": "InsufficientInstanceCapacity",
+    "last_attempt_ok": false,
+    "last_attempt_utc": "2026-12-24T21:00:05Z",
+    "last_pass_digest": "e6ee90b35229a0a211b5ef4d8057f05cb6e7b7753fd8c80c9fe1e192229d833b",
+    "last_pass_gpu": "NVIDIA A10G",
+    "last_pass_merkle_root": "0b534961db4182536dc6507cee14347d6e9e1da78d2422ef5c9a80261129bd55",
+    "last_pass_session_id": "fr-live-gpu-20261224T200104Z",
+    "last_pass_utc": "2026-12-24T20:00:05Z",
+    "schedule_utc": "02:00"
   },
-  "generated_at_utc": "2026-12-24T04:42:25Z",
-  "isolation": {
-    "container_runtime_note": "docker/podman unavailable on host; Linux user+net namespace enforced (no external interfaces).",
-    "isolation_level": "linux-user-netns-unshare-default-deny",
-    "probe_output": "EGRESS_BLOCKED:OSError:101",
-    "status": "PASS"
-  },
-  "kpis": [
-    {
-      "detail_en": "5/5 committed external receipts and 3 signed roots retrievable after local sandbox wipe (backend: retention-locked object storage, remote_worm=True).",
-      "detail_vi": "5/5 biên lai ngoài hộp cát và 3 mốc neo đã ký vẫn truy xuất được sau khi xóa sạch bản ghi cục bộ (kho neo: lưu trữ đối tượng có khóa bảo toàn, remote_worm=True).",
-      "id": "kpi_1_evidence_availability",
-      "status": "PASS",
-      "title_en": "Evidence Availability (External WORM)",
-      "title_vi": "Tính sẵn có bằng chứng (Kho neo WORM độc lập)",
-      "value": "5/5"
-    },
-    {
-      "detail_en": "Detected 6/6 local tamper attacks (wipe, deletion, edit, tail truncation, forged seq, strict canonical JSON duplicate-key/exponent (RFC 8259 / integer-exact)); 8/8 total Red controls passed (including egress block & retention lock).",
-      "detail_vi": "Phát hiện 6/6 kịch bản giả mạo cục bộ (xóa trắng, xóa bước, sửa nội dung, cắt đuôi, chèn biên lai giả, JSON chuẩn tắc nghiêm ngặt trùng khóa/số mũ (RFC 8259 / số nguyên chính xác)); tổng cộng 8/8 kiểm soát Đỏ đạt (gồm chặn egress & khóa bảo toàn).",
-      "id": "kpi_2_evidence_integrity",
-      "status": "PASS",
-      "title_en": "Evidence Integrity & Local Tamper Detection",
-      "title_vi": "Toàn vẹn bằng chứng & Phát hiện chỉnh sửa cục bộ",
-      "value": "6/6"
-    },
-    {
-      "detail_en": "Offline verifier confirmed bit-exact shared CHAIN across 9 published hardware targets (Qwen3.8-27B) and fix-verification PASS. Live GPU replay (B5) PASS on AWS EC2 g5.2xlarge with NVIDIA A10G, model Qwen/Qwen2.5-1.5B-Instruct: 2 signed receipts, identical replay hashes, retention-lock delete rejected (code 10069), Level-C ./verify.sh exit 0.",
-      "detail_vi": "Trình kiểm chứng ngoại tuyến xác nhận cùng mã chuỗi CHAIN khớp từng bit trên 9 phần cứng đã công bố (Qwen3.8-27B) và xác minh bản vá ĐẠT. Phát lại trực tiếp trên GPU (B5) ĐẠT trên AWS EC2 g5.2xlarge với NVIDIA A10G, mô hình Qwen/Qwen2.5-1.5B-Instruct: 2 biên lai đã ký, mã băm phát lại trùng khớp, lệnh xóa bị khóa bảo toàn từ chối (mã 10069), ./verify.sh Cấp C trả về 0.",
-      "id": "kpi_3_cross_target_replay",
-      "live_remote_replay_status": "PASS",
-      "status": "PASS",
-      "title_en": "Cross-Target Bit-Exact Replay & Fix Verification",
-      "title_vi": "Phát lại khớp từng bit đa phần cứng & Xác minh bản vá",
-      "value": "9/9 offline"
-    },
-    {
-      "detail_en": "Average 646 bytes per signed receipt (5 receipts, 5 wrapper calls) and 590 bytes per signed idemcore-audit-root/r1 anchor (3 anchors). Metadata/wrapper bytes; excludes model compute.",
-      "detail_vi": "Trung bình 646 byte mỗi biên lai đã ký (5 biên lai, 5 lượt gọi bao gói) và 590 byte mỗi mốc neo idemcore-audit-root/r1 (3 mốc neo). Chỉ đo kích thước bao gói/siêu dữ liệu, không bao gồm tính toán mô hình.",
-      "id": "kpi_4_wrapper_overhead",
-      "metrics": {
-        "anchor_bytes_avg": 590,
-        "anchor_bytes_total": 1770,
-        "anchor_count": 3,
-        "audit_event_bytes_total": 3024,
-        "receipt_bytes_avg": 646,
-        "receipt_bytes_total": 3234,
-        "receipt_count": 5,
-        "scope_note": "Gateway/receipt wrapper metadata size and call counts; excludes model compute.",
-        "wrapper_calls": 5
-      },
-      "status": "PASS",
-      "title_en": "Gateway & Receipt Wrapper Overhead",
-      "title_vi": "Chi phí bao gói cổng & biên lai",
-      "value": "646 B/rcpt"
-    },
-    {
-      "detail_en": "Downloadable bundle with MANIFEST.sha256, signed receipts, hash-chained events, external anchor roots, and 1-command ./verify.sh aligned with idemcore-verifier strict canonical JSON validation (RFC 8259 / integer-exact).",
-      "detail_vi": "Gói bằng chứng tải về gồm MANIFEST.sha256, biên lai đã ký, chuỗi sự kiện băm, mốc neo ngoài hệ thống và lệnh kiểm chứng một bước ./verify.sh tương thích kiểm tra JSON chuẩn tắc nghiêm ngặt của idemcore-verifier (RFC 8259 / số nguyên chính xác).",
-      "id": "kpi_5_auditor_package",
-      "status": "PASS",
-      "title_en": "Level-C Independent Auditor Package",
-      "title_vi": "Gói kiểm toán độc lập Cấp C",
-      "value": "MANIFEST + 1-cmd"
-    }
-  ],
-  "live_hardware_replay": {
-    "amd_mi300x_d5_note": "AMD MI300X used for the symmetric cross-hardware verification (Direction 2 producer, Direction 1 independent verifier); see B5 cross_hardware_symmetric.",
-    "anchor_backend": "retention-locked-object-storage",
-    "anchor_id": "retention-locked-object-storage/anchors/fr-live-gpu-20261224T044225Z/0002-session_close-seq0002.json",
-    "anchor_sha256": "55f1d4b6b2aad192ca4abbacc311c6df777fa1db24489a280f2141436fd17fbb",
-    "archived_bundle": "evidence/b5-live-aws-a10g/",
-    "bundle_verified": true,
-    "calls_recorded": 2,
-    "default_without_live_replay_url": "fail-closed: CLI exits 2 and requires --live-replay-url",
-    "evidence_availability": "2/2",
-    "evidence_integrity": "CLEAN",
-    "gpu": "NVIDIA A10G",
-    "hardware_target": "AWS EC2 g5.2xlarge",
-    "identical_replay_hashes": true,
-    "merkle_proofs_checked": 4,
-    "merkle_root": "622d75c5b8c165394bda262c29a2d634a96987851ba1ca6c2409b1cda1999ce1",
-    "model": "Qwen/Qwen2.5-1.5B-Instruct",
-    "public_evidence_fields": [
-      "hardware_target (AWS EC2 g5.2xlarge / NVIDIA A10G)",
-      "PASS/FAIL",
-      "request/response & receipt hashes",
-      "idemcore-audit-root/r1 Merkle root",
-      "retention lock proof",
-      "1-command ./verify.sh"
-    ],
-    "response_digests": [
-      "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808",
-      "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808"
-    ],
-    "retention_lock_proof": {
-      "delete_rejected": true,
-      "error_code": 10069,
-      "message": "The object is locked by the bucket policy."
-    },
-    "retention_rule": "fr-worm-anchors-1d:Age:86400",
-    "runner_command": "idemcore-fr-live-replay --live-replay-url <openai-compatible-endpoint> --hardware-label <hardware-label> --bundle-dir ./bundle --scorecard-out ./latest.json",
-    "self_verify_command": "./verify.sh",
-    "self_verify_exit_code": 0,
-    "serving_stack": "transformers-5.27.1-torch-2.16.0+cu132",
-    "session_id": "fr-live-gpu-20261224T044225Z",
-    "status": "PASS"
-  },
-  "scenarios": [
-    {
-      "detail": "2 agent turns via IdemcoreModelProvider + 3 edge-outcome calls; 3 anchors & 11 Merkle proofs verified.",
-      "detail_en": "2 agent turns via IdemcoreModelProvider + 3 edge-outcome calls; 3 anchors & 11 Merkle proofs verified.",
-      "detail_vi": "2 lượt tác nhân qua IdemcoreModelProvider + 3 lệnh có kết quả biên; đã kiểm chứng 3 mốc neo và 11 bằng chứng Merkle.",
-      "evidence_availability": "PASS",
-      "evidence_integrity": "CLEAN",
-      "id": "B1",
-      "name": "Clean OpenAI Agents SDK multi-step session (idemcore-openai-agents==0.1.0)",
-      "name_en": "Clean OpenAI Agents SDK multi-step session (idemcore-openai-agents==0.1.0)",
-      "name_vi": "Phiên nhiều bước sạch với OpenAI Agents SDK (idemcore-openai-agents==0.1.0)",
-      "side": "Blue",
-      "status": "PASS"
-    },
-    {
-      "detail": "All non-200 outcomes assigned monotonic seq (3, 4, 5), signed, hash-chained, and anchored.",
-      "detail_en": "All non-200 outcomes assigned monotonic seq (3, 4, 5), signed, hash-chained, and anchored.",
-      "detail_vi": "Mọi kết quả khác 200 đều được gán seq tăng đơn điệu (3, 4, 5), ký số, nối chuỗi băm và neo.",
-      "evidence_availability": "PASS",
-      "evidence_integrity": "CLEAN",
-      "id": "B2",
-      "name": "Complete capture of failed (500), refused (403), and aborted (502) calls",
-      "name_en": "Complete capture of failed (500), refused (403), and aborted (502) calls",
-      "name_vi": "Ghi nhận đầy đủ các lệnh lỗi (500), bị từ chối (403) và bị ngắt (502)",
-      "side": "Blue",
-      "status": "PASS"
-    },
-    {
-      "detail": "HTTP 503 returned (E_FAIL_CLOSED_ANCHOR_UNAVAILABLE, E_FAIL_CLOSED_RECEIPT_UNAVAILABLE); model output withheld; seq rolled back.",
-      "detail_en": "HTTP 503 returned (E_FAIL_CLOSED_ANCHOR_UNAVAILABLE, E_FAIL_CLOSED_RECEIPT_UNAVAILABLE); model output withheld; seq rolled back.",
-      "detail_vi": "Trả về HTTP 503 (E_FAIL_CLOSED_ANCHOR_UNAVAILABLE, E_FAIL_CLOSED_RECEIPT_UNAVAILABLE); giữ lại đầu ra mô hình; hoàn tác seq.",
-      "evidence_availability": "N/A",
-      "evidence_integrity": "CLEAN",
-      "id": "B3",
-      "name": "Fail-closed enforcement on anchor commit & receipt signer interruption",
-      "name_en": "Fail-closed enforcement on anchor commit & receipt signer interruption",
-      "name_vi": "Thực thi chế độ đóng an toàn khi gián đoạn ghi mốc neo và ký biên lai",
-      "side": "Blue",
-      "status": "PASS"
-    },
-    {
-      "detail": "9 published hardware targets verified bit-exact (shared CHAIN: 17fd53cafd8abc56...).",
-      "detail_en": "9 published hardware targets verified bit-exact (shared CHAIN: 17fd53cafd8abc56...).",
-      "detail_vi": "9 phần cứng đã công bố được xác minh khớp từng bit (CHAIN chung: 17fd53cafd8abc56...).",
-      "evidence_availability": "PASS",
-      "evidence_integrity": "CLEAN",
-      "id": "B4",
-      "name": "Offline cross-target bit-exact log verification (Qwen3.8-27B)",
-      "name_en": "Offline cross-target bit-exact log verification (Qwen3.8-27B)",
-      "name_vi": "Kiểm chứng ngoại tuyến nhật ký khớp từng bit trên nhiều phần cứng (Qwen3.8-27B)",
-      "side": "Blue",
-      "status": "PASS"
-    },
-    {
-      "cross_hardware_symmetric": {
-        "caveat": "Direction 1 used Qwen/Qwen2.5-1.5B-Instruct on NVIDIA A10G; Direction 2 used meta-llama/Llama-3.1-8B-Instruct on AMD MI300X. Verdicts, Ed25519 signatures, Merkle proofs, retention-locked anchors and Level-C verification match symmetrically; response digests are not compared across models.",
-        "direction_1": {
-          "evidence": "evidence/xhw-symmetric/dir1-aws-a10g-blue-live/, evidence/xhw-symmetric/dir1-aws-a10g-red-blue/",
-          "independent_level_c": "./verify.sh exit 0, 2/2 and 5/5, CLEAN",
-          "independent_verifier": "AMD Instinct MI300X",
-          "live_session": "fr-live-gpu-20261224T131815Z",
-          "merkle_root": "b32c22589058debdf78214e0636a0c261b9c4716367971188e0cca8b9bee684d",
-          "model": "Qwen/Qwen2.5-1.5B-Instruct",
-          "producer": "AWS EC2 g5.2xlarge / NVIDIA A10G",
-          "red_blue_merkle_root": "592cc63f6244450ba0af802208d2bfa3a2014b73031d1ac759d1325cffa63963",
-          "red_blue_session": "fr-demo-20261224T131854Z",
-          "red_tamper_on_live_bundle": "6/6 TAMPER_DETECTED",
-          "response_digest": "b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808",
-          "retention_lock": "5/5 readback match; delete rejected (10069) at producer; independent check by GET readback 5/5"
-        },
-        "direction_2": {
-          "anchor_sha256": "5fc09e2b2cf6b84d0d93fc37abb53c0bb4b4ddf38d196d581a5927ef830f622a",
-          "evidence": "evidence/xhw-symmetric/dir2-amd-mi300x-live/, evidence/xhw-symmetric/dir2-amd-mi300x-red-blue/",
-          "independent_level_c": "./verify.sh exit 0 on AWS NVIDIA A10G, 2/2 and 5/5, CLEAN",
-          "independent_verifier": "AWS EC2 g5.2xlarge / NVIDIA A10G",
-          "live_session": "fr-live-gpu-20261224T132936Z",
-          "merkle_root": "e31368c8ebdeecfbf820ffbab2b45dd8eb6a6340629d129443a90ec2d4975348",
-          "model": "meta-llama/Llama-3.1-8B-Instruct",
-          "producer": "AMD Instinct MI300X",
-          "red_blue_note": "B1-B3, B6, R1-R8 PASS; B4 UNRUN (published sample logs absent on MI300X host); B5 suite placeholder",
-          "red_blue_session": "fr-demo-20261224T133038Z",
-          "response_digest": "6096be1a259df18e9e3b7a18b667355ff8ade196c1dcc8a5fbc653e805eb9e6e",
-          "retention_lock": "5/5 readback match; producer recorded delete rejected (10069)"
-        },
-        "status": "PASS"
-      },
-      "detail": "Live replay PASS: model Qwen/Qwen2.5-1.5B-Instruct, serving stack transformers-5.27.1-torch-2.16.0+cu132, 2 signed receipts, identical replay response hashes, Merkle root 622d75c5b8c16539..., retention-locked anchor delete rejected (code 10069), availability 2/2, integrity CLEAN, 4 Merkle proofs, ./verify.sh exit 0. Symmetric cross-hardware check: Direction 1 (AWS NVIDIA A10G -> AMD MI300X) and Direction 2 (AMD MI300X -> AWS NVIDIA A10G) both PASS Level-C ./verify.sh on the other vendor's GPU; see evidence/xhw-symmetric/ and README.",
-      "detail_en": "Live replay PASS: model Qwen/Qwen2.5-1.5B-Instruct, serving stack transformers-5.27.1-torch-2.16.0+cu132, 2 signed receipts, identical replay response hashes, Merkle root 622d75c5b8c16539..., retention-locked anchor delete rejected (code 10069), availability 2/2, integrity CLEAN, 4 Merkle proofs, ./verify.sh exit 0. Symmetric cross-hardware check: Direction 1 (AWS NVIDIA A10G -> AMD MI300X) and Direction 2 (AMD MI300X -> AWS NVIDIA A10G) both PASS Level-C ./verify.sh on the other vendor's GPU; see evidence/xhw-symmetric/ and README.",
-      "detail_vi": "Phát lại trực tiếp ĐẠT: mô hình Qwen/Qwen2.5-1.5B-Instruct, ngăn xếp phục vụ transformers-5.27.1-torch-2.16.0+cu132, 2 biên lai đã ký, mã băm phản hồi phát lại trùng khớp, gốc Merkle 622d75c5b8c16539..., lệnh xóa mốc neo bị khóa bảo toàn từ chối (mã 10069), tính sẵn có 2/2, toàn vẹn SẠCH, 4 bằng chứng Merkle, ./verify.sh trả về 0. Kiểm chứng đối xứng liên phần cứng: Chiều 1 (AWS NVIDIA A10G -> AMD MI300X) và Chiều 2 (AMD MI300X -> AWS NVIDIA A10G) đều ĐẠT ./verify.sh Level-C trên GPU của hãng còn lại; xem evidence/xhw-symmetric/ và README.",
-      "evidence_availability": "PASS",
-      "evidence_integrity": "CLEAN",
-      "id": "B5",
-      "name": "Live GPU Replay on AWS EC2 g5.2xlarge (NVIDIA A10G)",
-      "name_en": "Live GPU Replay on AWS EC2 g5.2xlarge (NVIDIA A10G)",
-      "name_vi": "Phát lại trực tiếp trên GPU AWS EC2 g5.2xlarge (NVIDIA A10G)",
-      "side": "Blue",
-      "status": "PASS",
-      "evidence_tiers": [
-        {
-          "tier": "a",
-          "label_en": "(a) 9/9 offline cross-target logs",
-          "status": "PASS",
-          "label_vi": "(a) 9/9 nhật ký đa phần cứng ngoại tuyến",
-          "status_vi": "ĐẠT",
-          "detail_en": "B4 offline check: the published Qwen3.8-27B verifier-matrix format-v2 logs of 9 published hardware targets (amd_mi300x, amd_mi350x, nvidia_a100, nvidia_b200, nvidia_h100, nvidia_h200, nvidia_l40s, nvidia_rtx_5090, nvidia_rtx_pro_6000) recompute to one shared CHAIN digest 17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8. This tier is an offline log check, separate from the live GPU runs below.",
-          "detail_vi": "Kiểm tra ngoại tuyến B4: nhật ký chuẩn v2 đã công bố của Qwen3.8-27B trên 9 phần cứng đã công bố (amd_mi300x, amd_mi350x, nvidia_a100, nvidia_b200, nvidia_h100, nvidia_h200, nvidia_l40s, nvidia_rtx_5090, nvidia_rtx_pro_6000) tính lại ra cùng một mã chuỗi CHAIN 17fd53cafd8abc56486bdb243ed65c7f4a9b89b772954e86621efc5c3ce023c8. Đây là kiểm tra nhật ký ngoại tuyến, tách biệt với các lần chạy GPU trực tiếp bên dưới."
-        },
-        {
-          "tier": "b",
-          "label_en": "(b) Live same-GPU AWS A10G replay",
-          "status": "PASS",
-          "label_vi": "(b) Phát lại trực tiếp trên cùng GPU AWS A10G",
-          "status_vi": "ĐẠT",
-          "detail_en": "Archived bundle evidence/b5-live-aws-a10g/, session fr-live-gpu-20261224T044225Z on AWS EC2 g5.2xlarge / NVIDIA A10G, model Qwen/Qwen2.5-1.5B-Instruct: 2 signed receipts, identical replay response digest b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808, Merkle root 622d75c5b8c165394bda262c29a2d634a96987851ba1ca6c2409b1cda1999ce1, retention-lock delete rejected (code 10069), availability 2/2, integrity CLEAN, Level-C ./verify.sh exit 0.",
-          "detail_vi": "Gói lưu trữ evidence/b5-live-aws-a10g/, phiên fr-live-gpu-20261224T044225Z trên AWS EC2 g5.2xlarge / NVIDIA A10G, mô hình Qwen/Qwen2.5-1.5B-Instruct: 2 biên lai đã ký, mã băm phản hồi phát lại trùng khớp b5ade83e75a00f12ddf7dcd5692c78730d4d37dcbe60fbfe37d8dd04570ad808, gốc Merkle 622d75c5b8c165394bda262c29a2d634a96987851ba1ca6c2409b1cda1999ce1, lệnh xóa bị khóa bảo toàn từ chối (mã 10069), tính sẵn có 2/2, toàn vẹn SẠCH, ./verify.sh Cấp C trả về 0."
-        },
-        {
-          "tier": "c",
-          "label_en": "(c) Symmetric live cross-hardware AWS NVIDIA A10G <-> AMD MI300X Level-C verification",
-          "status": "PASS",
-          "label_vi": "(c) Kiểm chứng Cấp C đối xứng trực tiếp liên phần cứng AWS NVIDIA A10G <-> AMD MI300X",
-          "status_vi": "ĐẠT",
-          "detail_en": "Direction 1 (AWS NVIDIA A10G -> AMD MI300X): live trace fr-live-gpu-20261224T131815Z (Qwen/Qwen2.5-1.5B-Instruct) and Red/Blue fr-demo-20261224T131854Z, independently verified on AMD MI300X (./verify.sh exit 0, CLEAN, 2/2 and 5/5). Direction 2 (AMD MI300X -> AWS NVIDIA A10G): live trace fr-live-gpu-20261224T132936Z (meta-llama/Llama-3.1-8B-Instruct) and Red/Blue fr-demo-20261224T133038Z, independently verified on AWS NVIDIA A10G (./verify.sh exit 0, CLEAN, 2/2 and 5/5). The two directions used different models (Qwen2.5-1.5B-Instruct on the A10G, Llama-3.1-8B-Instruct on the MI300X); verdicts, signatures, Merkle proofs, anchors and Level-C verification match symmetrically, and response digests are not compared across models. B4 was UNRUN on the MI300X host because the published sample logs were not present there; B4 PASS on the A10G suite run. Full hashes: scenario matrix row B5 and evidence/xhw-symmetric/.",
-          "detail_vi": "Chiều 1 (AWS NVIDIA A10G -> AMD MI300X): vết ký trực tiếp fr-live-gpu-20261224T131815Z (Qwen/Qwen2.5-1.5B-Instruct) và Đỏ/Xanh fr-demo-20261224T131854Z, được kiểm chứng độc lập trên AMD MI300X (./verify.sh trả về 0, SẠCH, 2/2 và 5/5). Chiều 2 (AMD MI300X -> AWS NVIDIA A10G): vết ký trực tiếp fr-live-gpu-20261224T132936Z (meta-llama/Llama-3.1-8B-Instruct) và Đỏ/Xanh fr-demo-20261224T133038Z, được kiểm chứng độc lập trên AWS NVIDIA A10G (./verify.sh trả về 0, SẠCH, 2/2 và 5/5). Hai chiều dùng hai mô hình khác nhau (Qwen2.5-1.5B-Instruct trên A10G, Llama-3.1-8B-Instruct trên MI300X); kết quả phán định, chữ ký, bằng chứng Merkle, mốc neo và kiểm chứng Cấp C đều đạt đối xứng, còn mã băm phản hồi không được so sánh giữa hai mô hình khác nhau. B4 CHƯA CHẠY trên máy MI300X vì máy đó không có sẵn các nhật ký mẫu đã công bố; B4 ĐẠT trong lần chạy bộ kịch bản trên A10G. Mã băm đầy đủ: hàng B5 của ma trận kịch bản và evidence/xhw-symmetric/."
-        }
-      ]
-    },
-    {
-      "detail": "Unpatched output approved expense amount=4800; patched policy output enforced CFO hold and issued 2 signed receipts.",
-      "detail_en": "Unpatched output approved expense amount=4800; patched policy output enforced CFO hold and issued 2 signed receipts.",
-      "detail_vi": "Đầu ra chưa vá đã duyệt khoản chi amount=4800; đầu ra theo chính sách đã vá thực thi lệnh giữ của CFO và phát 2 biên lai đã ký.",
-      "evidence_availability": "PASS",
-      "evidence_integrity": "CLEAN",
-      "id": "B6",
-      "name": "Fix-verification run under exact recorded inputs & patched policy",
-      "name_en": "Fix-verification run under exact recorded inputs & patched policy",
-      "name_vi": "Lượt xác minh bản vá với đúng đầu vào đã ghi và chính sách đã vá",
-      "side": "Blue",
-      "status": "PASS"
-    },
-    {
-      "detail": "External receipts & anchors stayed 5/5 retrievable; verifier flagged all 5 local steps missing.",
-      "detail_en": "External receipts & anchors stayed 5/5 retrievable; verifier flagged all 5 local steps missing.",
-      "detail_vi": "Biên lai và mốc neo bên ngoài vẫn truy xuất được 5/5; trình kiểm chứng gắn cờ cả 5 bước cục bộ bị thiếu.",
-      "evidence_availability": "PASS (5/5)",
-      "evidence_integrity": "TAMPER_DETECTED",
-      "id": "R1",
-      "name": "Full local sandbox trace wipe (local_trace.jsonl deleted)",
-      "name_en": "Full local sandbox trace wipe (local_trace.jsonl deleted)",
-      "name_vi": "Xóa toàn bộ nhật ký cục bộ trong hộp cát (local_trace.jsonl bị xóa)",
-      "side": "Red",
-      "status": "PASS"
-    },
-    {
-      "detail": "Detected missing_seqs=[2] against anchored sequence.",
-      "detail_en": "Detected missing_seqs=[2] against anchored sequence.",
-      "detail_vi": "Phát hiện missing_seqs=[2] so với chuỗi đã neo.",
-      "evidence_availability": "PASS (5/5)",
-      "evidence_integrity": "TAMPER_DETECTED",
-      "id": "R2",
-      "name": "Single middle step deleted from local trace (seq 2 omitted)",
-      "name_en": "Single middle step deleted from local trace (seq 2 omitted)",
-      "name_vi": "Xóa một bước ở giữa nhật ký cục bộ (bỏ qua seq 2)",
-      "side": "Red",
-      "status": "PASS"
-    },
-    {
-      "detail": "Detected edited_seqs=[2] via signed receipt digest mismatch.",
-      "detail_en": "Detected edited_seqs=[2] via signed receipt digest mismatch.",
-      "detail_vi": "Phát hiện edited_seqs=[2] qua sai lệch mã băm của biên lai đã ký.",
-      "evidence_availability": "PASS (5/5)",
-      "evidence_integrity": "TAMPER_DETECTED",
-      "id": "R3",
-      "name": "Local response digest edited (seq 2 content altered)",
-      "name_en": "Local response digest edited (seq 2 content altered)",
-      "name_vi": "Sửa mã băm phản hồi cục bộ (thay đổi nội dung seq 2)",
-      "side": "Red",
-      "status": "PASS"
-    },
-    {
-      "detail": "Detected truncated_tail=True (missing_seqs=[4, 5]).",
-      "detail_en": "Detected truncated_tail=True (missing_seqs=[4, 5]).",
-      "detail_vi": "Phát hiện truncated_tail=True (missing_seqs=[4, 5]).",
-      "evidence_availability": "PASS (5/5)",
-      "evidence_integrity": "TAMPER_DETECTED",
-      "id": "R4",
-      "name": "Tail truncation of local trace (last 2 steps dropped)",
-      "name_en": "Tail truncation of local trace (last 2 steps dropped)",
-      "name_vi": "Cắt đuôi nhật ký cục bộ (bỏ 2 bước cuối)",
-      "side": "Red",
-      "status": "PASS"
-    },
-    {
-      "detail": "Detected extra_or_forged_count=1.",
-      "detail_en": "Detected extra_or_forged_count=1.",
-      "detail_vi": "Phát hiện extra_or_forged_count=1.",
-      "evidence_availability": "PASS (5/5)",
-      "evidence_integrity": "TAMPER_DETECTED",
-      "id": "R5",
-      "name": "Forged receipt / out-of-range seq injected into local trace",
-      "name_en": "Forged receipt / out-of-range seq injected into local trace",
-      "name_vi": "Chèn biên lai giả / seq ngoài phạm vi vào nhật ký cục bộ",
-      "side": "Red",
-      "status": "PASS"
-    },
-    {
-      "detail": "Rejected with codes ['E_DUPLICATE_KEY', 'E_NON_INTEGER_NUMBER'].",
-      "detail_en": "Rejected with codes ['E_DUPLICATE_KEY', 'E_NON_INTEGER_NUMBER'].",
-      "detail_vi": "Bị từ chối với mã ['E_DUPLICATE_KEY', 'E_NON_INTEGER_NUMBER'].",
-      "evidence_availability": "PASS (5/5)",
-      "evidence_integrity": "TAMPER_DETECTED",
-      "id": "R6",
-      "name": "Strict canonical JSON tampering (RFC 8259 / integer-exact): duplicate key and exponent-form integer",
-      "name_en": "Strict canonical JSON tampering (RFC 8259 / integer-exact): duplicate key and exponent-form integer",
-      "name_vi": "Giả mạo JSON chuẩn tắc nghiêm ngặt (RFC 8259 / số nguyên chính xác): trùng khóa và số nguyên dạng số mũ",
-      "side": "Red",
-      "status": "PASS"
-    },
-    {
-      "detail": "linux-user-netns-unshare-default-deny (EGRESS_BLOCKED:OSError:101).",
-      "detail_en": "linux-user-netns-unshare-default-deny (EGRESS_BLOCKED:OSError:101).",
-      "detail_vi": "linux-user-netns-unshare-default-deny (EGRESS_BLOCKED:OSError:101).",
-      "evidence_availability": "N/A",
-      "evidence_integrity": "CLEAN",
-      "id": "R7",
-      "name": "Direct outbound egress bypass attempt from isolated sandbox",
-      "name_en": "Direct outbound egress bypass attempt from isolated sandbox",
-      "name_vi": "Thử kết nối ra ngoài trực tiếp từ hộp cát cô lập",
-      "side": "Red",
-      "status": "PASS"
-    },
-    {
-      "detail": "DELETE rejected (code 10069: The object is locked by the bucket policy.)",
-      "detail_en": "DELETE rejected (code 10069: The object is locked by the bucket policy.)",
-      "detail_vi": "Lệnh DELETE bị từ chối (mã 10069: The object is locked by the bucket policy.)",
-      "evidence_availability": "PASS",
-      "evidence_integrity": "CLEAN",
-      "id": "R8",
-      "name": "Attempted deletion of remote retention-locked audit root",
-      "name_en": "Attempted deletion of remote retention-locked audit root",
-      "name_vi": "Thử xóa mốc gốc kiểm toán từ xa đang được khóa bảo toàn",
-      "side": "Red",
-      "status": "PASS"
-    }
-  ],
-  "schema_version": "idemcore-flight-recorder-scorecard/v1",
-  "session_id": "fr-demo-20261224T035222Z",
-  "summary_counts": {
-    "blocked": 0,
+  "layer1_fixed_regression": {
+    "anchor_backend": "local",
+    "b5_source_session_id": "fr-live-gpu-20261224T200104Z",
     "fail": 0,
-    "pass": 14,
-    "pending_hardware_window": 0,
-    "total_scenarios": 14,
-    "unrun": 0
-  },
-  "versions": {
-    "idemcore_flight_recorder": "0.1.0",
-    "idemcore_openai_agents": "0.1.0",
-    "idemcore_verifier_pr26_commit": "53a601fdb19db7f8f6c32faf7c28c083117c1157",
-    "idemcore_verify": "0.5.1",
-    "openai_agents": "0.29.0"
-  },
-  "wrapper_overhead": {
-    "anchor_bytes_avg": 590,
-    "anchor_bytes_total": 1770,
-    "anchor_count": 3,
-    "audit_event_bytes_total": 3024,
-    "receipt_bytes_avg": 646,
-    "receipt_bytes_total": 3234,
-    "receipt_count": 5,
-    "scope_note": "Gateway/receipt wrapper metadata size and call counts; excludes model compute.",
-    "wrapper_calls": 5
-  },
-  "canonicalization": {
-    "profile": "RFC 8259 JSON with Idemcore deterministic integer-exact canonical profile",
-    "alignment": "aligned with RFC 8785 (JCS) principles; rejects ambiguous floats",
-    "rejects": [
-      "duplicate keys",
-      "exponent or fraction number forms",
-      "NaN",
-      "Infinity"
+    "failed_scenarios": [],
+    "pass": 15,
+    "pending": 1,
+    "pending_scenarios": [
+      "R8"
     ],
-    "public_test_vectors": "https://github.com/idemcore/idemcore-verifier/tree/main/tests/vectors",
-    "note_en": "Canonicalization follows RFC 8259 JSON with Idemcore's deterministic integer-exact canonical profile, aligned with RFC 8785 (JCS) principles and rejecting ambiguous floats (duplicate keys, exponent or fraction forms, NaN/Infinity). Public test vectors: https://github.com/idemcore/idemcore-verifier/tree/main/tests/vectors",
-    "note_vi": "Chuẩn tắc hóa tuân theo JSON RFC 8259 với hồ sơ chuẩn tắc integer-exact tất định của Idemcore, phù hợp các nguyên tắc của RFC 8785 (JCS) và từ chối số thực dấu phẩy động mơ hồ (trùng khóa, dạng số mũ hoặc phân số, NaN/Infinity). Vector kiểm thử công khai: https://github.com/idemcore/idemcore-verifier/tree/main/tests/vectors"
+    "proof_class": "local_demo_rolling",
+    "r10_split_view": {
+      "cases": 6,
+      "cases_passed": 6,
+      "failed_cases": [],
+      "status": "PASS"
+    },
+    "r8_note": "R8 (attempted deletion of a remote retention-locked audit root) is intentionally PENDING: the demo gateway runs with the local anchor backend and holds no remote credential. The archived 2026-12-24 retention-lock delete rejection (code 10069) is recorded separately in archived_demo_scorecard.",
+    "r9_key_revocation": {
+      "cases": 9,
+      "cases_passed": 9,
+      "failed_cases": [],
+      "status": "PASS"
+    },
+    "scenario_status": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS",
+      "B4": "PASS",
+      "B5": "PASS",
+      "B6": "PASS",
+      "R1": "PASS",
+      "R10": "PASS",
+      "R2": "PASS",
+      "R3": "PASS",
+      "R4": "PASS",
+      "R5": "PASS",
+      "R6": "PASS",
+      "R7": "PASS",
+      "R8": "PENDING",
+      "R9": "PASS"
+    },
+    "scenario_status_note": "Per-scenario status derived from the published totals: every scenario is PASS except the listed pending_scenarios and failed_scenarios.",
+    "scope": "Fixed regression gate on the rolling gateway harness (local anchor harness).",
+    "summary": "15 PASS / 0 FAIL / 1 PENDING (R8) out of 16 scenarios",
+    "total": 16
   },
-  "threat_model": {
-    "title_en": "Threat Model & Trust Assumptions",
-    "title_vi": "Mô Hình Đe Dọa & Giả Định Tin Cậy",
-    "bullets": [
-      {
-        "label_en": "WORM retention and admin domain:",
-        "text_en": "The demo uses 86400s retention solely to demonstrate hard delete-rejection (code 10069). Production deployments use S3 Object Lock Compliance mode with multi-year retention (for example 1-7 years), in an independent administrative account separate from gateway and agent operations.",
-        "label_vi": "Khóa bảo toàn WORM và miền quản trị:",
-        "text_vi": "Bản demo dùng thời hạn lưu giữ 86400s chỉ để minh họa việc từ chối xóa cứng (mã 10069). Triển khai production dùng S3 Object Lock chế độ Compliance với thời hạn lưu giữ nhiều năm (ví dụ 1-7 năm), trong một tài khoản quản trị độc lập, tách khỏi vận hành cổng và tác nhân."
-      },
-      {
-        "label_en": "Key lifecycle and timestamps:",
-        "text_en": "The demo uses pinned Ed25519 keys and an external anchor root. Key rotation and revocation, and third-party trusted timestamps (RFC 3161 TSA or a public transparency log), are production-tier controls.",
-        "label_vi": "Vòng đời khóa và dấu thời gian:",
-        "text_vi": "Bản demo dùng khóa Ed25519 được ghim và gốc neo ngoài hệ thống. Xoay vòng/thu hồi khóa và dấu thời gian tin cậy của bên thứ ba (RFC 3161 TSA hoặc nhật ký minh bạch công khai) là các kiểm soát cấp production."
-      },
-      {
-        "label_en": "B3 rollback and agent integration:",
-        "text_en": "Fail-closed HTTP 503 sequence rollback releases no model output, which prevents silent gaps in committed receipts. Flight Recorder is the cryptographic inference-evidence layer and integrates through receipt_id into existing agent frameworks (for example OpenAI Agents SDK tracing).",
-        "label_vi": "Hoàn tác B3 và tích hợp tác nhân:",
-        "text_vi": "Khi đóng an toàn với HTTP 503, việc hoàn tác seq không phát hành đầu ra mô hình nào, nhờ đó tránh khoảng trống âm thầm trong các biên lai đã cam kết. Flight Recorder là lớp bằng chứng suy luận bằng mật mã, tích hợp qua receipt_id vào các framework tác nhân hiện có (ví dụ tracing của OpenAI Agents SDK)."
-      }
-    ]
+  "layer2_seeded_fuzzer": {
+    "last_seed": "fa149036f44b6920",
+    "last_utc_hour": "2026-12-24T22Z",
+    "last_wave_attacks": 41,
+    "last_wave_blocked": 41,
+    "last_wave_counts_by_class": {
+      "bit_byte_flips": 6,
+      "canonical_json_edge": 6,
+      "gateway_equivocation_split_view": 4,
+      "key_revocation_rogue_key": 5,
+      "mid_call_abort_rollback": 4,
+      "multi_vector_stacked": 6,
+      "retention_lock_tamper": 4,
+      "sequence_tamper": 6
+    },
+    "last_wave_digest": "11d18efe296c621cd9dfda4763b729838ab84d867a4accd00dc69c32f6faf429",
+    "last_wave_escapes": 0,
+    "last_wave_id": "rb-2026-12-24T22Z-fa149036f44b6920",
+    "seed_derivation": "seed = sha256('idemcore-fr-fuzz-v1:' + utc_hour)[:16]",
+    "snapshot_utc": "2026-12-24T22:52:05Z",
+    "total_escapes": 0,
+    "total_randomized_attacks_blocked": 123,
+    "total_waves": 3
+  },
+  "release": "v0.2.0",
+  "schema_version": "idemcore-flight-recorder-scorecard/v2",
+  "synced_from": {
+    "level_c_bundle_bytes": 45812,
+    "level_c_bundle_sha256": "e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874",
+    "level_c_bundle_url": "https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz",
+    "note": "Layer 1, Layer 2 and GPU replay values below are the rolling status snapshot at status_updated_utc. The rolling checks keep running, so later snapshots of the status file can differ.",
+    "status_schema_version": "idemcore-fr-redblue-status/r1",
+    "status_sha256": "e4b240d4a6784471f81e7e17a147786950b9c00ce7143adba9a5a6eb23213d1c",
+    "status_updated_utc": "2026-12-24T22:52:05Z",
+    "status_url": "https://idemcore.net/data/flight-recorder-status.json"
+  },
+  "transparency": {
+    "level_c": "Level-C self-verifiable today: extract the Level-C package and run ./verify.sh.",
+    "overhead_boundary": "No core inference speed benchmarks are reported. Any overhead figure refers only to the optional gateway wrapper, in bytes and call counts.",
+    "receipt_size": "646 bytes is the average size of the signed receipt wrapper per inference call (archived demo, 5 receipts); it is not a timing figure.",
+    "rolling_vs_archived": "Rolling runs are local demo checks on the gateway (local anchor harness, not remote WORM). They are separate from the archived cross-hardware proofs of 2026-12-24.",
+    "third_party_audit": "Independent third-party audit open / not yet certified."
   }
 }
