@@ -102,7 +102,7 @@ The verifier in `src/idemcore_flight_recorder/` applies these checks:
 
 Combined Level-C bundle: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz
 
-- Release v0.2.2 (staged; see Release Provenance): 51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`
+- Release v0.2.2 (see Release Provenance): 51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`
 - Checksum file: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.SHA256SUMS
 - The v0.2.0 Level-C bundle stays available on GitHub Release v0.2.0: 45,812 bytes, SHA-256 `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`, https://github.com/idemcore/flight-recorder/releases/tag/v0.2.0
 - v0.2.1 did not publish an updated Level-C bundle.
