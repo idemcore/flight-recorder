@@ -1,10 +1,10 @@
 # Evidence Manifest
 
-Evidence bundles of Idemcore Flight Recorder release v0.2.0, grouped by category. The eight bundles in the three category tables below are the bundles inside the combined Level-C package.
+Evidence bundles of Idemcore Flight Recorder release v0.2.3, grouped by category. The eight bundles in the three category tables below are the bundles inside the combined Level-C package.
 
-- Level-C package: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz (45,812 bytes, SHA-256 `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`)
+- Level-C package: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz (51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`)
 - Checksum file: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.SHA256SUMS
-- GitHub Release: https://github.com/idemcore/flight-recorder/releases/tag/v0.2.0 (the same `.tar.gz`, byte-identical)
+- GitHub Release: https://github.com/idemcore/flight-recorder/releases/tag/v0.2.3 (the same `.tar.gz`, byte-identical)
 
 Bundle SHA-256 is the SHA-256 of the bundle's own `MANIFEST.sha256` file. For the eight Level-C bundles it is computed from the copy inside the Level-C package: `tar -xOf idemcore-flight-recorder-level-c.tar.gz idemcore-flight-recorder-level-c/bundles/<Evidence ID>/MANIFEST.sha256 | sha256sum`.
 

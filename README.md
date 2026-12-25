@@ -91,18 +91,20 @@ The verifier in `src/idemcore_flight_recorder/` applies these checks:
 | v0.2.0 | `08232398944d833d8e349ef9ec2753bdc136ee3f` | Not included (R8 evidence was added in v0.2.1) | l40s-raw `1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07`<br>mi300x-raw `5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54`<br>mi300x-chat-template `ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b` | Level-C idemcore-flight-recorder-level-c.tar.gz: `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874` (45,812 bytes) |
 | v0.2.1 | `77b9c041b66e90a082e4fadba28f9f921b93e2dd` | `22d6670e6ff9ae4414d304b4adeff7ddf22a8fc658b5f631b0762104a13d675b` | l40s-raw `1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07`<br>mi300x-raw `5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54`<br>mi300x-chat-template `ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b` | Level-C bundle not updated in v0.2.1 (same as v0.2.0): `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`; source archive idemcore-flight-recorder-0.2.1.tar.gz: `c0f25eb7a248db53457b63827997b6158cd3e21468a7a613443426f1589635c7` (144,871 bytes) |
 | v0.2.2 | this tag (see GitHub Release) | `22d6670e6ff9ae4414d304b4adeff7ddf22a8fc658b5f631b0762104a13d675b` | l40s-raw `1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07`<br>mi300x-raw `5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54`<br>mi300x-chat-template `ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b` | Level-C idemcore-flight-recorder-level-c.tar.gz: `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7` (51,151 bytes) |
+| v0.2.3 | this tag (see GitHub Release) | `22d6670e6ff9ae4414d304b4adeff7ddf22a8fc658b5f631b0762104a13d675b` | l40s-raw `1e46e337794525d5952f40071abbe10c24e9c671c73ab823f2489db601e10a07`<br>mi300x-raw `5ced9a89b1515913437732754f871c2910f6518fc43cf1df4905c1727efb0d54`<br>mi300x-chat-template `ca409a2282d454675d40b0cb3759815f0c5712285efed94b397ba34fc45dd86b` | Level-C idemcore-flight-recorder-level-c.tar.gz: `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7` (51,151 bytes) |
 
 - Commit is the commit the release tag points to.
 - R8 Evidence SHA-256 is the SHA-256 of evidence/r8-object-lock-probe/r8-probe-evidence-r0.json.
-- B5 Tier (d) SHA-256 values are the SHA-256 of each signed bundle's MANIFEST.sha256 (b5d-same-model-l40s-raw, b5d-same-model-mi300x-raw, b5d-same-model-mi300x-chat-template). They are unchanged across v0.2.0, v0.2.1 and v0.2.2.
+- B5 Tier (d) SHA-256 values are the SHA-256 of each signed bundle's MANIFEST.sha256 (b5d-same-model-l40s-raw, b5d-same-model-mi300x-raw, b5d-same-model-mi300x-chat-template). They are unchanged across v0.2.0, v0.2.1, v0.2.2 and v0.2.3.
 - The v0.2.2 Level-C bundle adds evidence/r8-object-lock-probe/r8-probe-evidence-r0.json and keeps the three B5 Tier (d) signed bundles and the comparison. Its ./verify.sh checks the SHA-256 and structure of both the R8 evidence and the B5 Tier (d) evidence, and exits non-zero if either is missing or changed.
 - The v0.2.2 commit is written as "this tag (see GitHub Release)" because the commit that adds this table is the commit the tag will point to; the GitHub Release page shows it. The v0.2.2 Level-C bundle does not contain this README, so its SHA-256 does not depend on the commit.
+- v0.2.3 carries the identical Level-C tarball `idemcore-flight-recorder-level-c.tar.gz` as v0.2.2: 51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`. It updates the three stale v0.2.0 Level-C references (the Evidence Manifest section of this README, `evidence/MANIFEST.md`, and `synced_from` in `scorecard_latest.json`) to this tarball, and adds a pytest check that `scorecard_latest.json`, the README Evidence Manifest section, `evidence/MANIFEST.md`, and the newest Release Provenance row state the same Level-C byte size and SHA-256. The v0.2.3 commit is written as "this tag (see GitHub Release)" for the same reason as the v0.2.2 commit.
 
 ## Level-C download
 
 Combined Level-C bundle: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz
 
-- Release v0.2.2 (see Release Provenance): 51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`
+- Release v0.2.3 (see Release Provenance): 51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`
 - Checksum file: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.SHA256SUMS
 - The v0.2.0 Level-C bundle stays available on GitHub Release v0.2.0: 45,812 bytes, SHA-256 `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`, https://github.com/idemcore/flight-recorder/releases/tag/v0.2.0
 - v0.2.1 did not publish an updated Level-C bundle.
@@ -158,11 +160,11 @@ cd evidence/xhw-symmetric/dir2-amd-mi300x-live && ./verify.sh
 
 ## Evidence Manifest
 
-Evidence bundles of Idemcore Flight Recorder release v0.2.0, grouped by category. The eight bundles in the three category tables below are the bundles inside the combined Level-C package.
+Evidence bundles of Idemcore Flight Recorder release v0.2.3, grouped by category. The eight bundles in the three category tables below are the bundles inside the combined Level-C package.
 
-- Level-C package: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz (45,812 bytes, SHA-256 `e427b37494c44c8fd073e72e49c47f9d3abcd39ddd449b228f6326b753c7c874`)
+- Level-C package: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.tar.gz (51,151 bytes, SHA-256 `d8a9ca6867c94b4665095e98336bc279fe84b89f916134a02c77030eb9e56bb7`)
 - Checksum file: https://idemcore.net/downloads/idemcore-flight-recorder-level-c.SHA256SUMS
-- GitHub Release: https://github.com/idemcore/flight-recorder/releases/tag/v0.2.0 (the same `.tar.gz`, byte-identical)
+- GitHub Release: https://github.com/idemcore/flight-recorder/releases/tag/v0.2.3 (the same `.tar.gz`, byte-identical)
 
 Bundle SHA-256 is the SHA-256 of the bundle's own `MANIFEST.sha256` file. For the eight Level-C bundles it is computed from the copy inside the Level-C package: `tar -xOf idemcore-flight-recorder-level-c.tar.gz idemcore-flight-recorder-level-c/bundles/<Evidence ID>/MANIFEST.sha256 | sha256sum`.
 
